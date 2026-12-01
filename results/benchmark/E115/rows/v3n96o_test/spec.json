@@ -1,0 +1,102 @@
+{
+  "base_config": {
+    "covariance_aware_identity_prior": true,
+    "fourier_order": 3,
+    "identity_prior_scale_floor": 0.005,
+    "max_iterations": 40,
+    "session_includes_offset": false,
+    "session_order": 1
+  },
+  "benchmark": "data/derived/e100-v3n96o",
+  "experiment": "E115",
+  "frozen_from": "/work/nvme/bhio/avu2/Rooted4D/results/e100/v3n96o/test/dc59d32e4afae636",
+  "key": "v3n96o",
+  "level": "full",
+  "models": {
+    "G": {
+      "builder": "global",
+      "n_modes": 48
+    },
+    "S": {
+      "builder": "structured",
+      "coordinates": "covariance",
+      "interface_dim": 12,
+      "interior_dim": 12
+    }
+  },
+  "preregistration": "Docs/E115_RECENT_FUSION_COMPARATORS_PREREGISTRATION_2026-10-22.md",
+  "split": "test",
+  "start": "input_derived",
+  "variants": [
+    {
+      "arm": "late_fusion_bcpd",
+      "model": "S",
+      "name": "LF+BCPD",
+      "options": {
+        "gamma": 0.1,
+        "grid": [
+          [
+            0.25,
+            1000.0
+          ]
+        ],
+        "modality_overrides": {
+          "cmr": {
+            "identity_prior_weight": 0.015625
+          },
+          "tee": {
+            "identity_prior_weight": 0.25
+          }
+        }
+      }
+    },
+    {
+      "arm": "late_fusion_ndp",
+      "model": "S",
+      "name": "LF+NDP",
+      "options": {
+        "levels": 3,
+        "modality_overrides": {
+          "cmr": {
+            "identity_prior_weight": 0.015625
+          },
+          "tee": {
+            "identity_prior_weight": 0.25
+          }
+        },
+        "primary_levels": 3,
+        "seed": 0
+      }
+    },
+    {
+      "arm": "gpmm_fusion",
+      "model": "G",
+      "name": "GPMM-G",
+      "options": {
+        "grid": [
+          [
+            8.0,
+            10.0,
+            1.0
+          ]
+        ],
+        "iterations": 25
+      }
+    },
+    {
+      "arm": "gpmm_fusion",
+      "model": "S",
+      "name": "GPMM-S",
+      "options": {
+        "grid": [
+          [
+            8.0,
+            10.0,
+            0.5
+          ]
+        ],
+        "iterations": 25
+      }
+    }
+  ]
+}
