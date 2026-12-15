@@ -1,5 +1,8 @@
 # Rooted4D
 
+Author: Trong-Thang Pham, Huyen-Thu Vu, Thanh-Hoang Nguyen-Vo, Menglin
+Zhang, Binh P. Nguyen, Tuan-Anh Vu
+
 Code and per-sample results for
 
 > **Rooted4D: Attachment-Exact Chamber–Valve Reconstruction from Asynchronous
