@@ -37,14 +37,27 @@ LANDMARKS = Path("results/21920159/E32_image_landmarks.json")
 PAIRED = Path("results/benchmark/E61_paired_ladder_v3_soft_corrected.json")
 RESOLUTION = Path("results/benchmark/E22_annular_resolution.json")
 
+# All of these figures are in the supplement, a two-column document. They are drawn at the
+# width they are placed at, so a font size here is the size in print: 8 pt text, 7 pt notes.
+COLUMN_WIDTH = 252 / 72.27     # one column of the supplement
+FULL_WIDTH = 522 / 72.27       # both columns; every two- and four-panel figure
+NOTE = 7
+
 plt.rcParams.update({
-    "font.family": "serif",
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Liberation Sans", "Arial", "DejaVu Sans"],
+    "mathtext.fontset": "custom",
+    "mathtext.rm": "Liberation Sans",
+    "mathtext.it": "Liberation Sans:italic",
+    "mathtext.bf": "Liberation Sans:bold",
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
     "font.size": 8,
     "axes.labelsize": 8,
     "axes.titlesize": 8,
-    "legend.fontsize": 7,
-    "xtick.labelsize": 7,
-    "ytick.labelsize": 7,
+    "legend.fontsize": 8,
+    "xtick.labelsize": 8,
+    "ytick.labelsize": 8,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "axes.edgecolor": "0.25",
@@ -56,8 +69,6 @@ plt.rcParams.update({
     "grid.linewidth": 0.5,
     "axes.axisbelow": True,
     "figure.dpi": 200,
-    "savefig.bbox": "tight",
-    "savefig.pad_inches": 0.02,
 })
 
 CHAMBER_C = "#3b6ea5"
@@ -69,7 +80,7 @@ GRID_KW = dict(color="0.92", lw=0.5)
 
 
 def _panel_title(ax, text):
-    ax.set_title(text, loc="left", fontsize=7.5, pad=4)
+    ax.set_title(text, loc="left", fontsize=8, pad=4)
 
 
 def sample_path() -> Path:
@@ -95,14 +106,13 @@ def figure_template():
     sys.path.insert(0, "Codes")
     from rooted4d.geometry.toy import make_toy_complex
 
-    data = np.load(sample_path())
-    # A half-turn about x, a proper rotation, so that the apex is drawn below the
-    # annulus as in the anatomical convention; nothing is mirrored.
-    v = data["template_vertices"] * np.array([1.0, -1.0, -1.0])
-    idx = {name: data["local_to_global__" + name]
+    # The procedural complex. Until 22 December this figure drew a benchmark sample, whose
+    # leaflets come from an MVSeg2023 case (CC BY-NC-ND) and are not the template.
+    toy = make_toy_complex(n_annulus=24)
+    v, faces = np.asarray(toy.global_vertices, dtype=float), toy.faces
+    idx = {name: toy.attachment_map.local_to_global[name]
            for name in ("chamber", "annulus", "anterior_leaflet", "posterior_leaflet")}
     annulus = idx["annulus"]
-    faces = make_toy_complex(n_annulus=int(annulus.size)).faces
     if max(int(f.max()) for f in faces.values()) >= v.shape[0]:
         raise SystemExit("the toy complex's faces do not index this sample's vertices")
     shared_with_chamber = np.intersect1d(annulus, idx["chamber"]).size
@@ -114,13 +124,14 @@ def figure_template():
     chamber_only = np.setdiff1d(idx["chamber"], annulus)
     ant_only = np.setdiff1d(idx["anterior_leaflet"], annulus)
     post_only = np.setdiff1d(idx["posterior_leaflet"], annulus)
-    centre = v.mean(axis=0)
+    centre = (v.min(axis=0) + v.max(axis=0)) / 2
     span = np.abs(v - centre).max()
 
-    fig = plt.figure(figsize=(6.6, 3.1))
-    views = [("(a) oblique view", 22, -58), ("(b) along the annular axis, from the atrial side", 88, -58)]
+    fig = plt.figure(figsize=(FULL_WIDTH, 2.3))
+    views = [("(a) Oblique view", 22, -58), ("(b) From the atrial side", 88, -58)]
+    boxes = [(0.0, -0.03, 0.38, 1.0), (0.38, -0.03, 0.38, 1.0)]    # the legend takes the rest of the row
     for panel, (title, elev, azim) in enumerate(views):
-        ax = fig.add_subplot(1, 2, panel + 1, projection="3d")
+        ax = fig.add_axes(boxes[panel], projection="3d")
         for name, color, alpha, lw in (("chamber", CHAMBER_C, 0.10, 0.2),
                                        ("anterior_leaflet", ANTERIOR_C, 0.30, 0.25),
                                        ("posterior_leaflet", POSTERIOR_C, 0.30, 0.25)):
@@ -139,20 +150,19 @@ def figure_template():
         ax.view_init(elev=elev, azim=azim)
         ax.set_xlim(centre[0] - span, centre[0] + span)
         ax.set_ylim(centre[1] - span, centre[1] + span)
-        ax.set_zlim(centre[2] - span, centre[2] + span)
-        ax.set_box_aspect((1, 1, 1), zoom=1.55 if panel == 0 else 1.45)
+        ax.set_zlim(centre[2] - span + 5, centre[2] + span + 5)
+        ax.set_box_aspect((1, 1, 1), zoom=1.38 if panel == 0 else 1.72)
         ax.set_axis_off()
-        ax.text2D(0.0, 0.98, title, transform=ax.transAxes, fontsize=7.5, va="top", ha="left")
-    handles = [Patch(facecolor=CHAMBER_C, alpha=0.35, edgecolor=CHAMBER_C, label="chamber boundary"),
-               Patch(facecolor=ANTERIOR_C, alpha=0.5, edgecolor=ANTERIOR_C, label="anterior leaflet"),
-               Patch(facecolor=POSTERIOR_C, alpha=0.5, edgecolor=POSTERIOR_C, label="posterior leaflet"),
+        fig.text(boxes[panel][0] + 0.005, 0.985, title, fontsize=8, va="top", ha="left")
+    handles = [Patch(facecolor=CHAMBER_C, alpha=0.35, edgecolor=CHAMBER_C, label="Chamber boundary"),
+               Patch(facecolor=ANTERIOR_C, alpha=0.5, edgecolor=ANTERIOR_C, label="Anterior leaflet"),
+               Patch(facecolor=POSTERIOR_C, alpha=0.5, edgecolor=POSTERIOR_C, label="Posterior leaflet"),
                Line2D([], [], color=ANNULUS_C, lw=1.5, marker="o", mfc="white", mec=ANNULUS_C,
-                      ms=5, label="annular ring: vertices shared by all three"),
+                      ms=5, label="Annular ring (shared)"),
                Line2D([], [], ls="none", marker="o", mfc=ANNULUS_C, mec="white", ms=5.5,
-                      label="commissures (tagged ring vertices)")]
-    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=6.8,
-               handletextpad=0.5, columnspacing=1.4, bbox_to_anchor=(0.5, -0.01))
-    fig.subplots_adjust(wspace=0.0, left=0.0, right=1.0, bottom=0.12, top=1.0)
+                      label="Commissures")]
+    fig.legend(handles=handles, loc="center right", ncol=1, frameon=False,
+               handletextpad=0.6, labelspacing=0.9, bbox_to_anchor=(1.0, 0.5), borderaxespad=0.1)
     fig.savefig(OUT / "fig_template.pdf")
     plt.close(fig)
     return {"annulus_nodes": int(annulus.size),
@@ -222,11 +232,11 @@ def _bland_altman(ax, truth, pred, color):
     for y, tag, dy, va in ((lo, "\u22121.96 SD", -2, "top"), (hi, "+1.96 SD", 2, "bottom")):
         ax.axhline(y, color=ANNULUS_C, lw=0.8, ls="--", zorder=2)
         ax.annotate(tag, (0.01, y), xycoords=("axes fraction", "data"), xytext=(0, dy),
-                    textcoords="offset points", fontsize=5.8, color="0.35", va=va)
-    ax.annotate("bias", (0.01, bias), xycoords=("axes fraction", "data"), xytext=(0, 2),
-                textcoords="offset points", fontsize=5.8, color="0.35", va="bottom")
+                    textcoords="offset points", fontsize=NOTE, color="0.35", va=va)
+    ax.annotate("Bias", (0.01, bias), xycoords=("axes fraction", "data"), xytext=(0, 2),
+                textcoords="offset points", fontsize=NOTE, color="0.35", va="bottom")
     ax.grid(True, axis="y", **GRID_KW)
-    ax.set_xlabel("mean ejection fraction (\\%)" if False else "mean ejection fraction (%)")
+    ax.set_xlabel("Mean ejection fraction (%)")
     return bias, lo, hi
 
 
@@ -235,7 +245,7 @@ def figure_bland_altman():
     chamber = json.loads(CHAMBER.read_text())["ejection_fraction"]["rows"]
     seg = json.loads(SEGMENTATION.read_text())
 
-    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.5), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(FULL_WIDTH, 2.45), sharey=True, layout="constrained")
     b1, l1, h1 = _bland_altman(
         axes[0],
         [r["segmentation_ef_percent"] for r in chamber],
@@ -247,17 +257,16 @@ def figure_bland_altman():
         [r["ef_pred"] for r in seg["ef_rows"]],
         ANTERIOR_C)
 
-    axes[0].set_ylabel("fitted $-$ reference (points)")
-    _panel_title(axes[0], "(a) reference labels, $n=%d$ patients" % len(chamber))
-    _panel_title(axes[1], "(b) behind a %.3f-Dice segmenter, $n=%d$ patients"
+    axes[0].set_ylabel("Fitted $-$ reference (points)")
+    _panel_title(axes[0], "(a) Reference labels\n$n=%d$ patients" % len(chamber))
+    _panel_title(axes[1], "(b) Segmenter, Dice %.3f\n$n=%d$ patients"
                  % (seg["test_dice"]["lv_cavity"], len(seg["ef_rows"])))
     for ax, (b, lo, hi) in zip(axes, [(b1, l1, h1), (b2, l2, h2)]):
-        ax.text(0.98, 0.03, "bias %+.2f\nLoA [%.2f, %+.2f]" % (b, lo, hi),
-                transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5,
+        ax.text(0.98, 0.03, ("Bias %+.2f\nLoA [%.2f, %+.2f]" % (b, lo, hi)).replace("-", "\u2212"),
+                transform=ax.transAxes, ha="right", va="bottom", fontsize=NOTE,
                 color="0.15", bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="0.85", lw=0.5))
     for ax in axes:
         ax.margins(y=0.12)
-    fig.subplots_adjust(wspace=0.08)
     fig.savefig(OUT / "fig_bland_altman.pdf")
     plt.close(fig)
     return {"reference": [b1, l1, h1], "segmented": [b2, l2, h2]}
@@ -326,47 +335,46 @@ def figure_landmarks():
     e70, e74 = rows_of(E70_ROWS), rows_of(E74_ROWS)
     medians = {**{("e70", k): v["rotation_deg"] for k, v in json.loads(E70_ANALYSIS.read_text())["E70"]["medians"].items()},
                **{("e74", k): v["rotation_deg"] for k, v in json.loads(E74_ANALYSIS.read_text())["medians"].items()}}
-    arms = [("e70", "point_fit", "point fit", CHAMBER_C),
-            ("e74", "image_cold", "image", ANTERIOR_C),
+    arms = [("e70", "point_fit", "Point fit", CHAMBER_C),
+            ("e74", "image_cold", "Image", ANTERIOR_C),
             ("e74", "landmarks_2_cold", "+ 2 neighboring", "0.35"),
             ("e74", "commissures_cold", "+ 2 commissures", "0.35"),
             ("e74", "landmarks_4_cold", "+ 4 landmarks", "0.35"),
             ("e74", "landmarks_8_cold", "+ 8 landmarks", "0.35"),
-            ("e70", "image_warm", "image", "0.35"),
+            ("e70", "image_warm", "Image", "0.35"),
             ("e74", "commissures_warm", "+ 2 commissures", "0.35")]
     rng = np.random.default_rng(0)
-    fig, ax = plt.subplots(figsize=(3.4, 2.95))
-    ax.axvspan(0.05, 5.0, color="#eef3f8", lw=0, zorder=0)
+    fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, 2.8), layout="constrained")
+    ax.axvspan(0.025, 5.0, color="#eef3f8", lw=0, zorder=0)
     ax.axvline(5.0, color=CHAMBER_C, lw=0.6, ls=":", zorder=1)
-    ax.text(4.6, -0.95, "within 5\u00b0", fontsize=6, color=CHAMBER_C, ha="right", va="center")
+    ax.text(4.6, -0.95, "Within 5\u00b0", fontsize=NOTE, color=CHAMBER_C, ha="right", va="center")
     ax.axvline(90.0, color="0.6", lw=0.6, ls=":", zorder=1)
-    ax.text(85, -0.95, "beyond 90\u00b0", fontsize=6, color="0.45", ha="right", va="center")
+    ax.text(85, -0.95, "Beyond 90\u00b0", fontsize=NOTE, color="0.45", ha="right", va="center")
     out = {}
     for y, (run, arm, _, colour) in enumerate(arms):
         source = e70 if run == "e70" else e74
         values = np.array([variants[arm]["rotation_deg"] for variants in source.values()])
         assert len(values) == 60 and np.isclose(np.median(values), medians[(run, arm)])
-        ax.scatter(values, y + rng.uniform(-0.22, 0.22, values.size), s=7, color=colour,
+        ax.scatter(values, y + rng.uniform(-0.22, 0.22, values.size), s=9, color=colour,
                    alpha=0.6, linewidths=0, zorder=3)
         m = float(np.median(values))
         ax.plot([m, m], [y - 0.34, y + 0.34], color=ANNULUS_C, lw=1.6, zorder=4)
-        ax.text(1.02, y, ("%.0f\u00b0" if m >= 10 else "%.2f\u00b0") % m, fontsize=6.5,
-                va="center", ha="left", transform=ax.get_yaxis_transform(),
-                fontweight="bold" if arm in ("image_cold", "commissures_cold") else "normal")
+        ax.text(1.02, y, ("%.0f\u00b0" if m >= 100 else "%.1f\u00b0" if m >= 10 else "%.2f\u00b0") % m,
+                fontsize=8, va="center", ha="left", transform=ax.get_yaxis_transform())
         out[f"{run}/{arm}"] = {"median": m, "below_5deg": int((values < 5.0).sum())}
-    ax.text(1.02, -0.95, "median", fontsize=6.5, color="0.45", va="center", ha="left",
+    ax.text(1.02, -0.95, "Median", fontsize=8, color="0.45", va="center", ha="left",
             transform=ax.get_yaxis_transform())
-    for y, label in ((0.5, "zero start"), (5.5, "warm start")):
+    for y, label in ((0.5, "Zero start"), (5.5, "Warm start")):
         ax.axhline(y, color="0.8", lw=0.6, zorder=1)
-        ax.text(0.055, y + 0.12, label, fontsize=6.0, color="0.45", va="top", ha="left",
+        ax.text(0.028, y + 0.10, label, fontsize=NOTE, color="0.45", va="top", ha="left",
                 fontstyle="italic")
     ax.set_xscale("log")
-    ax.set_xlim(0.05, 300)
+    ax.set_xlim(0.025, 300)
     ax.set_ylim(len(arms) - 0.5, -1.2)
     ax.set_yticks(range(len(arms)))
     ax.set_yticklabels([label for _, _, label, _ in arms])
     ax.tick_params(axis="y", length=0)
-    ax.set_xlabel("rotation error (deg)")
+    ax.set_xlabel("Rotation error (deg)")
     fig.savefig(OUT / "fig_landmarks.pdf")
     plt.close(fig)
     return out
@@ -514,13 +522,13 @@ def figure_fusion_pairs(bench=PRIMARY):
     report_path = E100_MAIN
     report = json.loads(report_path.read_text())["instances"][bench]["T3_fusion_cost"]["comparison"]
     first, second = "S/joint", TRAJECTORY
-    panels = [("heldout_cmr_mm", "held-out CMR (mm)", "mm", "cmr"),
-              ("heldout_tee_mm", "held-out TEE (mm)", "mm", "tee"),
-              ("rotation_deg", "rotation (deg)", "deg", None),
-              ("translation_mm", "translation (mm)", "mm", None)]
-    fig, axes = plt.subplots(1, 4, figsize=(6.6, 2.15))
+    panels = [("heldout_cmr_mm", "Held-out CMR (mm)", "mm", "cmr"),
+              ("heldout_tee_mm", "Held-out TEE (mm)", "mm", "tee"),
+              ("rotation_deg", "Rotation (deg)", "deg", None),
+              ("translation_mm", "Translation (mm)", "mm", None)]
+    fig, axes = plt.subplots(1, 4, figsize=(FULL_WIDTH, 2.35))
     info = {}
-    for ax, (key, label, unit, check), letter in zip(axes, panels, "abcd"):
+    for ax, (key, label, unit, check), letter in zip(axes.flat, panels, "abcd"):
         ax.grid(True, **GRID_KW)
         x = np.array([r["variants"][second][key] for r in rows], float)
         y = np.array([r["variants"][first][key] for r in rows], float)
@@ -533,9 +541,9 @@ def figure_fusion_pairs(bench=PRIMARY):
         low, high = min(x.min(), y.min()) / 1.3, max(x.max(), y.max()) * 1.3
         ax.plot([low, high], [low, high], color="0.6", lw=0.8, ls="--", zorder=1)
         better = y < x
-        ax.scatter(x[~better], y[~better], s=13, color=ANTERIOR_C, edgecolor="white",
-                   linewidths=0.3, alpha=0.9, zorder=3, label="late fusion lower")
-        ax.scatter(x[better], y[better], s=13, color=CHAMBER_C, edgecolor="white",
+        ax.scatter(x[~better], y[~better], s=15, color=ANTERIOR_C, edgecolor="white",
+                   linewidths=0.3, alpha=0.9, zorder=3, label="Late fusion lower")
+        ax.scatter(x[better], y[better], s=15, color=CHAMBER_C, edgecolor="white",
                    linewidths=0.3, alpha=0.9, zorder=3, label="Rooted4D lower")
         ax.set_xscale("log")
         ax.set_yscale("log")
@@ -547,24 +555,24 @@ def figure_fusion_pairs(bench=PRIMARY):
             axis.set_major_locator(FixedLocator(ticks))
             axis.set_major_formatter(FuncFormatter(lambda v, _: "%g" % v))
             axis.set_minor_locator(NullLocator())
-        ax.set_xlabel("late fusion")
+        ax.set_xlabel("Late fusion")
         if letter == "a":
             ax.set_ylabel("Rooted4D")
         _panel_title(ax, "(%s) %s" % (letter, label))
         ax.text(0.05, 0.96, ("$\\Delta$ %+.2f %s\n[%+.2f, %+.2f]" % (observed, unit, lower, upper)
                              ).replace("-", "\u2212"),
-                transform=ax.transAxes, ha="left", va="top", fontsize=6, color="0.15",
+                transform=ax.transAxes, ha="left", va="top", fontsize=NOTE, color="0.15",
                 bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="0.85", lw=0.5))
         ax.text(0.96, 0.04, "%d/%d lower" % (int(better.sum()), len(rows)),
-                transform=ax.transAxes, ha="right", va="bottom", fontsize=6, color=CHAMBER_C,
+                transform=ax.transAxes, ha="right", va="bottom", fontsize=8, color=CHAMBER_C,
                 fontweight="bold")
         info[key] = {"difference": observed, "interval": [lower, upper],
                      "rooted4d_lower": int(better.sum()), "samples": len(rows)}
-    handles, labels = axes[0].get_legend_handles_labels()
+    handles, labels = axes.flat[0].get_legend_handles_labels()
     fig.legend(handles[::-1], labels[::-1], loc="upper center", ncol=2, frameon=False,
                bbox_to_anchor=(0.5, 1.0), handletextpad=0.2, columnspacing=1.2,
-               fontsize=6.5, markerscale=1.3)
-    fig.subplots_adjust(wspace=0.38)
+               markerscale=1.3)
+    fig.subplots_adjust(left=0.055, right=0.995, bottom=0.16, top=0.83, wspace=0.20)
     fig.savefig(OUT / "fig_fusion_pairs.pdf")
     plt.close(fig)
     return info
@@ -583,16 +591,16 @@ def figure_trade(bench=PRIMARY):
     stage = _stage()
     rows = stage.load_rows([E100_ROWS / ("%s_test" % bench)])
     # (arm, label, marker, color, size, label offset in points, text alignment)
-    arms = [("S/joint", "Rooted4D", "*", ANNULUS_C, 200, (12, 30), "left"),
+    arms = [("S/joint", "Rooted4D", "*", ANNULUS_C, 200, (12, 25), "left"),
             ("S/exact_no_gauges", "exact, no gauges", "o", CHAMBER_C, 34, None, None),
             ("S/penalty_repair", "penalty repair", "P", CHAMBER_C, 40, None, None),
-            ("S/soft_matched_1e4", "soft attachment, $\\lambda=10^4$", "D", CHAMBER_C, 30, (0, -13), "center"),
-            ("S/soft_matched", "soft attachment, $\\lambda=1$ (selected)", "d", POSTERIOR_C, 46, (0, 12), "center"),
-            ("S/exact_repair", "exact repair", "X", ANTERIOR_C, 44, (8, 0), "left"),
-            (TRAJECTORY, "late fusion", "s", ANTERIOR_C, 40, (8, 0), "left"),
+            ("S/soft_matched_1e4", "Soft attachment,\n$\\lambda=10^4$", "D", CHAMBER_C, 30, (0, -16), "center"),
+            ("S/soft_matched", "Soft attachment,\n$\\lambda=1$ (selected)", "d", POSTERIOR_C, 46, (0, -17), "center"),
+            ("S/exact_repair", "Exact repair", "X", ANTERIOR_C, 44, (8, 0), "left"),
+            (TRAJECTORY, "Late fusion", "s", ANTERIOR_C, 40, (8, 0), "left"),
             ("G/joint", "Rooted4D, global basis", "*", "0.55", 110, (8, 0), "left")]
     linthresh = 1e-5
-    fig, ax = plt.subplots(figsize=(3.4, 2.75))
+    fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, 2.75), layout="constrained")
     ax.set_xscale("symlog", linthresh=linthresh, linscale=0.45)
     ax.grid(True, axis="y", **GRID_KW)
     ax.axvspan(-linthresh, linthresh, color="0.93", lw=0, zorder=0)
@@ -610,21 +618,21 @@ def figure_trade(bench=PRIMARY):
         if offset is not None:
             text = label
             if name == "S/joint":
-                text = "Rooted4D\n(exact, no gauges and penalty\nrepair coincide with it)"
+                text = "Rooted4D (exact, no gauges and\npenalty repair coincide with it)"
             ax.annotate(text, (gap, y), xytext=offset, textcoords="offset points",
-                        fontsize=6.3, ha=align, va="center", color="0.1",
+                        fontsize=8, ha=align, va="center", color="0.1",
                         arrowprops=dict(arrowstyle="-", color="0.6", lw=0.5, shrinkA=0, shrinkB=3)
                         if name in ("S/joint",) else None)
         info[name] = {"gap": gap, "mean_error": y}
     ax.set_xlim(-0.6 * linthresh, 60)
-    ax.set_ylim(1.30, 2.0)
+    ax.set_ylim(1.23, 2.0)
     ax.xaxis.set_major_locator(FixedLocator([0, 1e-4, 1e-2, 1, 10]))
     ax.xaxis.set_major_formatter(FuncFormatter(
         lambda x, _: "0" if x == 0 else ("1" if x == 1 else "10" if x == 10 else "$10^{%d}$" % round(np.log10(x)))))
     ax.xaxis.set_minor_locator(NullLocator())
-    ax.set_xlabel("interface residual at the annulus (mm)")
-    ax.set_ylabel("mean held-out point error (mm)")
-    ax.text(0, 1.76, "exact attachment", fontsize=6, color="0.4", ha="center", va="center", rotation=90)
+    ax.set_xlabel("Attachment gap at the annulus (mm)")
+    ax.set_ylabel("Mean held-out point error (mm)")
+    ax.text(0, 1.76, "Exact attachment", fontsize=NOTE, color="0.4", ha="center", va="center", rotation=90)
     fig.savefig(OUT / "fig_trade.pdf")
     plt.close(fig)
     return info
@@ -635,8 +643,8 @@ def figure_resolution():
     data = json.loads(RESOLUTION.read_text())
     rule = data["decision_rule"]
     nodes = [int(n) for n in data["candidates"]]
-    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.3))
-    for side, color, name in (("chamber", CHAMBER_C, "chamber ring"), ("valve", ANTERIOR_C, "valve ring")):
+    fig, axes = plt.subplots(1, 2, figsize=(FULL_WIDTH, 2.4))
+    for side, color, name in (("chamber", CHAMBER_C, "Chamber ring"), ("valve", ANTERIOR_C, "Valve ring")):
         median = [data[side][str(n)]["p95_error_mm"]["median"] for n in nodes]
         upper = [data[side][str(n)]["p95_error_mm"]["p95"] for n in nodes]
         axes[0].plot(nodes, median, "-o", color=color, ms=4, lw=1.3, label=name, mec="white", mew=0.5)
@@ -647,32 +655,31 @@ def figure_resolution():
     axes[1].fill_between(nodes, saddle, saddle_hi, color=ANTERIOR_C, alpha=0.12, lw=0)
     thresholds = (rule["p95_representation_error_mm_below"], 100.0 * rule["median_saddle_error_fraction_below"])
     for ax, threshold, tag, x, ha in zip(axes, thresholds,
-                                         ("rule: p95 below %.2f mm", "rule: median below %.0f%%"),
-                                         (16.5, 16.5), ("left", "left")):
+                                         ("Rule: below %.2f mm", "Rule: below %.0f%%"),
+                                         (25.5, 25.5), ("left", "left")):
         ax.axhline(threshold, color=ANNULUS_C, lw=0.8, ls="--")
         ax.axhspan(0, threshold, color=GREEN_C, alpha=0.07, lw=0)
-        ax.text(x, threshold * 0.95, tag % threshold, fontsize=6, color="0.3", va="top", ha=ha)
+        ax.text(x, threshold * 0.86, tag % threshold, fontsize=NOTE, color="0.3", va="top", ha=ha)
         ax.grid(True, axis="y", **GRID_KW)
     for ax in axes:
         ax.set_xscale("log", base=2)
         ax.set_xticks(nodes)
         ax.set_xticklabels([str(n) for n in nodes])
         ax.minorticks_off()
-        ax.set_xlabel("annular ring nodes")
+        ax.set_xlabel("Annular ring nodes")
         ax.axvline(24, color="0.6", lw=0.8, ls=":")
         ax.axvline(data["selected_nodes"], color="0.6", lw=0.8, ls=":")
         top = ax.get_ylim()[1]
-        ax.text(24, top, " benchmark", fontsize=6, color="0.45", va="top", ha="left")
-        ax.text(data["selected_nodes"], top, "selected ", fontsize=6, color="0.45", va="top", ha="right")
+        ax.text(24, top, " 24 nodes", fontsize=NOTE, color="0.45", va="top", ha="left")
+        ax.text(data["selected_nodes"], top, "Selected ", fontsize=NOTE, color="0.45", va="top", ha="right")
     axes[0].set_ylabel("p95 ring error (mm)")
-    _panel_title(axes[0], "(a) representation error of the ring")
-    axes[1].set_ylabel("saddle-amplitude error (%)")
-    _panel_title(axes[1], "(b) valve saddle")
+    _panel_title(axes[0], "(a) Ring error")
+    axes[1].set_ylabel("Saddle-amplitude error (%)")
+    _panel_title(axes[1], "(b) Valve saddle")
     axes[0].set_ylim(bottom=0)
     axes[1].set_ylim(bottom=0)
-    axes[0].legend(loc="upper right", bbox_to_anchor=(1.0, 0.86), frameon=False, handletextpad=0.3,
-                   title="line: median; band: to the 95th percentile over cases", title_fontsize=6)
-    fig.subplots_adjust(wspace=0.3)
+    axes[0].legend(loc="center", bbox_to_anchor=(0.62, 0.62), frameon=False, handletextpad=0.3)
+    fig.subplots_adjust(left=0.05, right=0.995, bottom=0.165, top=0.915, wspace=0.16)
     fig.savefig(OUT / "fig_resolution.pdf")
     plt.close(fig)
     return {side: {n: data[side][str(n)]["p95_error_mm"]["median"] for n in nodes}
@@ -705,6 +712,8 @@ def figure_drift():
     how far each soft arm's held-out error sits from the exact arm's on the same
     sample, which is where the renormalised (historical) arm differs.
     """
+    from matplotlib.ticker import NullLocator
+
     rows = _drift_rows()
     if any(not v.get("succeeded") for r in rows for v in r["variants"].values()):
         raise SystemExit("E63 has failed fits; the figure would silently drop them")
@@ -721,49 +730,52 @@ def figure_drift():
             values.append((lam, np.median(x), np.percentile(x, 10), np.percentile(x, 90)))
         return np.array(values)
 
-    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.45))
+    fig, axes = plt.subplots(1, 2, figsize=(FULL_WIDTH, 2.5))
     ax = axes[0]
     matched, historical = series("matched", "gap"), series("historical", "gap")
     ax.fill_between(matched[:, 0], matched[:, 2], matched[:, 3], color=CHAMBER_C, alpha=0.15, lw=0)
     ax.plot(matched[:, 0], matched[:, 1], "-o", color=CHAMBER_C, ms=3.5, lw=1.1,
-            label="soft attachment, matched")
+            label="Soft, matched")
     ax.plot(historical[:, 0], historical[:, 1], "s", color=ANTERIOR_C, ms=4, mfc="none", mew=1.0,
-            label="soft attachment, renormalized")
+            label="Soft, renormalized")
     anchor = matched[matched[:, 0] == 1e4][0]
     # Offset by a decade: the data follow the reference so closely that a line
     # through them would be invisible.
     grid = np.array([3e2, 1e8])
     ax.plot(grid, 10.0 * anchor[1] * 1e4 / grid, color="0.55", lw=0.8, ls="--", zorder=1)
-    ax.text(2e5, 10.0 * anchor[1] * 1e4 / 2e5 * 2.2, "slope $-1$", fontsize=6.5, color="0.4",
-            rotation=-27)
+    ax.text(2e5, 10.0 * anchor[1] * 1e4 / 2e5 * 2.2, "Slope $-1$", fontsize=NOTE, color="0.4",
+            rotation=-26)
     floor = 1e-10
     ax.axhline(floor, color=ANNULUS_C, lw=1.0)
-    ax.text(1.2e0, floor * 2.2, "Rooted4D: exactly 0 at every $\\lambda$ (drawn at $10^{-10}$)",
-            fontsize=6.5, color=ANNULUS_C, va="bottom")
+    ax.text(1.2e0, floor * 2.2, "Rooted4D: exactly 0",
+            fontsize=NOTE, color=ANNULUS_C, va="bottom")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_ylim(floor / 4, 8)
-    ax.set_xlabel("penalty weight $\\lambda$")
-    ax.set_ylabel("interface residual (mm)")
-    _panel_title(ax, "(a) attachment violation")
+    ax.set_xlabel("Penalty weight $\\lambda$")
+    ax.set_ylabel("Attachment gap (mm)")
+    _panel_title(ax, "(a) Attachment gap")
     ax.grid(True, **GRID_KW)
-    ax.legend(loc="upper right", frameon=False, handletextpad=0.3, fontsize=6.5)
+    ax.legend(loc="upper right", frameon=False, handletextpad=0.3, borderaxespad=0.1)
 
     ax = axes[1]
     for key, style, label in (("heldout_cmr_mm", "-", "CMR"), ("heldout_tee_mm", ":", "TEE")):
         m, h = series("matched", key), series("historical", key)
         ax.plot(m[:, 0], m[:, 1], style, marker="o", color=CHAMBER_C, ms=3.2, lw=1.1,
-                label="matched, %s" % label)
+                label="Matched" if label == "CMR" else None)
         ax.plot(h[:, 0], h[:, 1], style, marker="s", color=ANTERIOR_C, ms=3.6, lw=1.0, mfc="none",
-                mew=1.0, label="renormalized, %s" % label)
+                mew=1.0, label="Renormalized" if label == "CMR" else None)
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlabel("penalty weight $\\lambda$")
-    ax.set_ylabel("$|$held-out error $-$ Rooted4D$|$ (mm)")
-    _panel_title(ax, "(b) accuracy gap to exact assembly")
+    ax.set_xlabel("Penalty weight $\\lambda$")
+    ax.set_ylabel("Held-out error difference (mm)")
+    _panel_title(ax, "(b) Difference from exact")
     ax.grid(True, **GRID_KW)
-    ax.legend(loc="lower left", frameon=False, handletextpad=0.3, fontsize=6.2)
-    fig.subplots_adjust(wspace=0.32)
+    ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.92), frameon=False, handletextpad=0.3, borderaxespad=0.1,
+              title="Solid CMR, dotted TEE", title_fontsize=8)
+    for ax in axes:
+        ax.xaxis.set_minor_locator(NullLocator())
+    fig.subplots_adjust(left=0.07, right=0.995, bottom=0.16, top=0.915, wspace=0.21)
     fig.savefig(OUT / "fig_drift.pdf")
     plt.close(fig)
 

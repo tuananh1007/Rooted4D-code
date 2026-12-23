@@ -1,0 +1,320 @@
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+/work/nvme/bhio/avu2/Rooted4D/scratch_e121/september/rooted4d/priors/gauges.py:6: SyntaxWarning: invalid escape sequence '\q'
+  U_h^\top U_h = I,\qquad
+0_both_image_raw.json 1132s
+1_both_image_raw.json 1147s
+2_both_image_raw.json 1140s
+3_both_image_raw.json 1145s
+0_both_image_raw.json 1154s
+0_both_image_gauged.json 1151s
+1_both_image_raw.json 1151s
+4_both_image_raw.json 1157s
+5_both_image_raw.json 1119s
+0_cmr_point_tee_image_raw.json 63s
+1_cmr_point_tee_image_raw.json 197s
+2_cmr_point_tee_image_raw.json 190s
+3_cmr_point_tee_image_raw.json 194s
+4_cmr_point_tee_image_raw.json 196s
+5_cmr_point_tee_image_raw.json 56s
+0_cmr_image_tee_point_raw.json 945s
+1_cmr_image_tee_point_raw.json 960s
+2_cmr_image_tee_point_raw.json 956s
+3_cmr_image_tee_point_raw.json 963s
+4_cmr_image_tee_point_raw.json 953s
+5_cmr_image_tee_point_raw.json 948s
+0_point_only_raw.json 2s
+1_point_only_raw.json 2s
+2_point_only_raw.json 2s
+3_point_only_raw.json 2s
+4_point_only_raw.json 2s
+5_point_only_raw.json 2s
+1_both_image_gauged.json 1165s
+2_both_image_raw.json 1156s
+2_both_image_gauged.json 1165s
+3_both_image_raw.json 1168s
+3_both_image_gauged.json 1166s
+4_both_image_raw.json 1166s
+4_both_image_gauged.json 1156s
+5_both_image_raw.json 1131s
+5_both_image_gauged.json 1130s
+0_cmr_point_tee_image_raw.json 64s
+0_cmr_point_tee_image_gauged.json 64s
+1_cmr_point_tee_image_raw.json 199s
+1_cmr_point_tee_image_gauged.json 199s
+2_cmr_point_tee_image_raw.json 193s
+2_cmr_point_tee_image_gauged.json 193s
+3_cmr_point_tee_image_raw.json 195s
+3_cmr_point_tee_image_gauged.json 196s
+4_cmr_point_tee_image_raw.json 198s
+4_cmr_point_tee_image_gauged.json 197s
+5_cmr_point_tee_image_raw.json 56s
+5_cmr_point_tee_image_gauged.json 56s
+0_cmr_image_tee_point_raw.json 962s
+0_cmr_image_tee_point_gauged.json 970s
+1_cmr_image_tee_point_raw.json 969s
+1_cmr_image_tee_point_gauged.json 969s
+2_cmr_image_tee_point_raw.json 958s
+2_cmr_image_tee_point_gauged.json 964s
+3_cmr_image_tee_point_raw.json 965s
+3_cmr_image_tee_point_gauged.json 972s
+4_cmr_image_tee_point_raw.json 963s
+4_cmr_image_tee_point_gauged.json 970s
+5_cmr_image_tee_point_raw.json 972s
+5_cmr_image_tee_point_gauged.json 959s
+0_point_only_raw.json 2s
+1_point_only_raw.json 2s
+2_point_only_raw.json 2s
+3_point_only_raw.json 2s
+4_point_only_raw.json 2s
+5_point_only_raw.json 2s
+{
+ "experiment": "E121_image_channel_gauge",
+ "reruns": "results/benchmark/E27_image_channel.json",
+ "benchmark": "data/derived/semisynthetic-real-v3",
+ "split": "test",
+ "n_modes": 12,
+ "n_samples": 6,
+ "run": {
+  "benchmark": "data/derived/semisynthetic-real-v3",
+  "n_modes": 12,
+  "n_samples": 6,
+  "solver": {
+   "fourier_order": 2,
+   "session_order": 1,
+   "motion_prior_weight": 1.0,
+   "max_iterations": 12
+  },
+  "numpy": "2.3.5",
+  "processor": "x86_64",
+  "commit": "d57b5ec86139907db1b18d31f74337d59a86fc92"
+ },
+ "point_fits_max_abs_difference_from_stored": {
+  "rotation_deg": 1.4355319155612278e-09,
+  "translation_mm": 2.6279862730405057e-09,
+  "phase_map_cycles": 2.586475478238981e-10
+ },
+ "medians": {
+  "stored": {
+   "point_only": {
+    "rotation_deg": 3.5312079881270444,
+    "translation_mm": 4.401538469455628,
+    "phase_map_cycles": 0.025935888219431547
+   },
+   "cmr_image_tee_point": {
+    "rotation_deg": 4.205589835390412,
+    "translation_mm": 8.792946548356817,
+    "phase_map_cycles": 0.16835816238339474
+   },
+   "cmr_point_tee_image": {
+    "rotation_deg": 17.77097561813049,
+    "translation_mm": 28.135485559393672,
+    "phase_map_cycles": 0.3574735639706629
+   },
+   "both_image": {
+    "rotation_deg": 37.60448917541244,
+    "translation_mm": 38.16217247787294,
+    "phase_map_cycles": 0.3210650201745776
+   }
+  },
+  "raw": {
+   "point_only": {
+    "rotation_deg": 3.531207988331544,
+    "translation_mm": 4.40153847186213,
+    "phase_map_cycles": 0.025935888158786807
+   },
+   "cmr_image_tee_point": {
+    "rotation_deg": 4.205590224263635,
+    "translation_mm": 8.792945159050184,
+    "phase_map_cycles": 0.1666995095061869
+   },
+   "cmr_point_tee_image": {
+    "rotation_deg": 17.754005770273956,
+    "translation_mm": 28.295377248096678,
+    "phase_map_cycles": 0.35591329636721747
+   },
+   "both_image": {
+    "rotation_deg": 37.00632413622781,
+    "translation_mm": 38.39528476684047,
+    "phase_map_cycles": 0.3191959694873879
+   }
+  },
+  "gauged": {
+   "point_only": {
+    "rotation_deg": 3.531207988331544,
+    "translation_mm": 4.40153847186213,
+    "phase_map_cycles": 0.025935888158786807
+   },
+   "cmr_image_tee_point": {
+    "rotation_deg": 3.590564557180879,
+    "translation_mm": 10.313506802885636,
+    "phase_map_cycles": 0.17139978008386275
+   },
+   "cmr_point_tee_image": {
+    "rotation_deg": 17.185721228074055,
+    "translation_mm": 24.557154653515944,
+    "phase_map_cycles": 0.4600461475039277
+   },
+   "both_image": {
+    "rotation_deg": 32.056904825895096,
+    "translation_mm": 31.230527926539054,
+    "phase_map_cycles": 0.2067786173654187
+   }
+  }
+ },
+ "paired_vs_point": {
+  "raw": {
+   "cmr_image_tee_point": {
+    "rotation_deg": {
+     "median_minus_point": 0.9224544817249355,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "translation_mm": {
+     "median_minus_point": 4.977811734725517,
+     "positive": 5,
+     "p_exact_sign_flip": 0.0625
+    },
+    "phase_map_cycles": {
+     "median_minus_point": 0.14204054888579895,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    }
+   },
+   "cmr_point_tee_image": {
+    "rotation_deg": {
+     "median_minus_point": 14.575196880797343,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "translation_mm": {
+     "median_minus_point": 25.15223901194979,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "phase_map_cycles": {
+     "median_minus_point": 0.3335434791614508,
+     "positive": 5,
+     "p_exact_sign_flip": 0.0625
+    }
+   },
+   "both_image": {
+    "rotation_deg": {
+     "median_minus_point": 32.275583572833426,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "translation_mm": {
+     "median_minus_point": 32.36672094102809,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "phase_map_cycles": {
+     "median_minus_point": 0.29326008132860104,
+     "positive": 5,
+     "p_exact_sign_flip": 0.09375
+    }
+   }
+  },
+  "gauged": {
+   "cmr_image_tee_point": {
+    "rotation_deg": {
+     "median_minus_point": 0.737173968356408,
+     "positive": 5,
+     "p_exact_sign_flip": 0.3125
+    },
+    "translation_mm": {
+     "median_minus_point": 6.6877618422206915,
+     "positive": 5,
+     "p_exact_sign_flip": 0.0625
+    },
+    "phase_map_cycles": {
+     "median_minus_point": 0.1467408194634748,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    }
+   },
+   "cmr_point_tee_image": {
+    "rotation_deg": {
+     "median_minus_point": 14.006912338597443,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "translation_mm": {
+     "median_minus_point": 21.414016417369055,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "phase_map_cycles": {
+     "median_minus_point": 0.43357950455947225,
+     "positive": 5,
+     "p_exact_sign_flip": 0.0625
+    }
+   },
+   "both_image": {
+    "rotation_deg": {
+     "median_minus_point": 27.470494805840595,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "translation_mm": {
+     "median_minus_point": 25.73321472775664,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "phase_map_cycles": {
+     "median_minus_point": 0.18440880015965203,
+     "positive": 4,
+     "p_exact_sign_flip": 0.125
+    }
+   }
+  }
+ },
+ "seconds_median": {
+  "point_only": 1.9,
+  "cmr_image_tee_point": 966.7,
+  "cmr_point_tee_image": 194.15,
+  "both_image": 1156.2
+ },
+ "september_code_vs_raw_max_abs_difference": {
+  "rotation_deg": 7.488657121871896,
+  "translation_mm": 12.998636757029573,
+  "phase_map_cycles": 0.1955352230717834
+ },
+ "september_code_fits": 24
+}
+finished 2026-12-23T07:39:50Z

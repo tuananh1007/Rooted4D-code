@@ -26,5 +26,5 @@ their rows are in `benchmark/E100/rows/`, `E115/rows/`, `E116/rows/` and
   BLAS build of each job.
 
 The commits named in provenance files belong to the authors' development
-repository. This release is a single-commit snapshot of it, and its commit
+repository. This repository holds snapshots of it, and each snapshot's commit
 message names the development commit it was made from.

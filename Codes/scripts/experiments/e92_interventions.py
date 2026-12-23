@@ -16,7 +16,7 @@ observations differ.
     python e92_interventions.py configs              -> Codes/configs/e92/*.yaml (nine instances)
     python e92_interventions.py specs                -> Codes/configs/e92/<instance>_test.json (ten, with the base)
     python e92_interventions.py analyze <rows root>  -> results/benchmark/E92/E92_interventions.json
-    python e92_interventions.py figure <output>      the pre-registered figure, from the report
+    python e92_interventions.py figure <output> [report]  the pre-registered figure, from the report
 """
 
 from __future__ import annotations
@@ -246,33 +246,39 @@ def cmd_analyze(rows_root: str) -> None:
     print("wrote", REPORT)
 
 
-def cmd_figure(output: str) -> None:
-    """The pre-registered figure: one panel per factor, with - without the session term, against the level."""
+def cmd_figure(output: str, report: str = "results/benchmark/E100/E92/E92_interventions.json") -> None:
+    """The pre-registered figure: one panel per factor, with - without the session term, against the level.
+
+    The default report is the rebuilt benchmark's, which the paper's text quotes. REPORT is the
+    development run; the figure was once redrawn from it by mistake.
+    """
 
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8,
-                         "legend.fontsize": 7, "xtick.labelsize": 7, "ytick.labelsize": 7,
+    plt.rcParams.update({"font.family": "sans-serif",
+                         "font.sans-serif": ["Liberation Sans", "Arial", "DejaVu Sans"],
+                         "mathtext.fontset": "custom", "mathtext.rm": "Liberation Sans",
+                         "mathtext.it": "Liberation Sans:italic", "pdf.fonttype": 42, "ps.fonttype": 42,
+                         "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8,
+                         "legend.fontsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8,
                          "axes.spines.top": False, "axes.spines.right": False,
-                         "axes.edgecolor": "0.25", "axes.linewidth": 0.7, "axes.axisbelow": True,
-                         "savefig.bbox": "tight", "savefig.pad_inches": 0.02})
-    factors = json.loads(REPORT.read_text())["factors"]
-    series = (("heldout_cmr_mm", "held-out CMR (mm)", "#3b6ea5", "o"),
-              ("heldout_tee_mm", "held-out TEE (mm)", "#c05746", "s"),
-              ("rotation_deg", "rotation (deg)", "#1a1a1a", "D"),
-              ("translation_mm", "translation (mm)", "#d99b3c", "^"),
-              ("anatomy_rms_mm", "anatomy RMS (mm)", "#5b8c5a", "v"))
-    titles = {"session": ("(a) session-field scale $c$", "scale $c$"),
-              "translation": ("(b) pose translation", "SD (mm)"),
-              "rotation": ("(c) pose rotation", "SD (rad)"),
-              "phase": ("(d) phase offset", "half-range (cycles)")}
-    widths = [len(spec["levels"]) for spec in FACTORS.values()]
-    fig, axes = plt.subplots(1, len(FACTORS), figsize=(6.8, 2.7), sharey=True,
-                             gridspec_kw={"width_ratios": widths})
-    for ax, (factor, spec) in zip(axes, FACTORS.items()):
+                         "axes.edgecolor": "0.25", "axes.linewidth": 0.7, "axes.axisbelow": True})
+    factors = json.loads(Path(report).read_text())["factors"]
+    series = (("heldout_cmr_mm", "Held-out CMR (mm)", "#3b6ea5", "o"),
+              ("heldout_tee_mm", "Held-out TEE (mm)", "#c05746", "s"),
+              ("rotation_deg", "Rotation (deg)", "#1a1a1a", "D"),
+              ("translation_mm", "Translation (mm)", "#d99b3c", "^"),
+              ("anatomy_rms_mm", "Anatomy RMS (mm)", "#5b8c5a", "v"))
+    titles = {"session": ("(a) Session-field scale", "Scale $c$"),
+              "translation": ("(b) Pose translation", "SD (mm)"),
+              "rotation": ("(c) Pose rotation", "SD (rad)"),
+              "phase": ("(d) Phase offset", "Half-range (cycles)")}
+    # One row at the supplement's text width (522 pt), so sizes here are the printed sizes.
+    fig, axes = plt.subplots(1, 4, figsize=(522 / 72.27, 2.6), sharey=True)
+    for ax, (factor, spec) in zip(axes.flat, FACTORS.items()):
         levels = spec["levels"]
         base = levels.index(spec["base"])
         ax.axvspan(base - 0.5, base + 0.5, color="0.94", lw=0, zorder=0)
@@ -290,16 +296,14 @@ def cmd_figure(output: str) -> None:
         ax.set_xticklabels([f"{level:g}" + ("*" if level == spec["base"] else "") for level in levels])
         ax.set_xlim(-0.5, len(levels) - 0.5)
         ax.set_xlabel(titles[factor][1])
-        ax.set_title(titles[factor][0], loc="left", fontsize=7.5, pad=4)
-    axes[0].set_ylabel("with $-$ without the session term")
-    axes[0].text(0.03, 0.03, "below 0: the session term helps", transform=axes[0].transAxes,
-                 fontsize=6, color="0.4", ha="left", va="bottom")
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.subplots_adjust(left=0.09, right=0.99, bottom=0.31, top=0.9, wspace=0.1)
-    fig.legend(handles, labels, loc="lower center", ncol=len(series), frameon=False,
-               handletextpad=0.3, columnspacing=1.2, bbox_to_anchor=(0.5, 0.0))
-    fig.text(0.99, 0.11, "* the benchmark's own setting (shaded)", fontsize=6, color="0.4",
-             ha="right", va="bottom")
+        ax.set_title(titles[factor][0], loc="left", fontsize=8, pad=4)
+    axes[0].set_ylabel("With $-$ without session term")
+    axes.flat[0].text(0.03, 0.03, "Below 0: the term helps", transform=axes.flat[0].transAxes,
+                      fontsize=7, color="0.4", ha="left", va="bottom")
+    handles, labels = axes.flat[0].get_legend_handles_labels()
+    fig.subplots_adjust(left=0.072, right=0.995, bottom=0.265, top=0.925, wspace=0.06)
+    fig.legend(handles, labels, loc="lower center", ncol=5, frameon=False,
+               handletextpad=0.3, columnspacing=1.6, bbox_to_anchor=(0.5, 0.0), borderaxespad=0.1)
     fig.savefig(output)
     print("wrote", output)
 

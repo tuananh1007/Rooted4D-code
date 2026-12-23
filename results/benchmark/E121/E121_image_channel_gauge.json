@@ -1,0 +1,875 @@
+{
+ "experiment": "E121_image_channel_gauge",
+ "reruns": "results/benchmark/E27_image_channel.json",
+ "benchmark": "data/derived/semisynthetic-real-v3",
+ "split": "test",
+ "n_modes": 12,
+ "n_samples": 6,
+ "run": {
+  "benchmark": "data/derived/semisynthetic-real-v3",
+  "n_modes": 12,
+  "n_samples": 6,
+  "solver": {
+   "fourier_order": 2,
+   "session_order": 1,
+   "motion_prior_weight": 1.0,
+   "max_iterations": 12
+  },
+  "numpy": "2.3.5",
+  "processor": "x86_64",
+  "commit": "d57b5ec86139907db1b18d31f74337d59a86fc92"
+ },
+ "point_fits_max_abs_difference_from_stored": {
+  "rotation_deg": 1.4355319155612278e-09,
+  "translation_mm": 2.6279862730405057e-09,
+  "phase_map_cycles": 2.586475478238981e-10
+ },
+ "medians": {
+  "stored": {
+   "point_only": {
+    "rotation_deg": 3.5312079881270444,
+    "translation_mm": 4.401538469455628,
+    "phase_map_cycles": 0.025935888219431547
+   },
+   "cmr_image_tee_point": {
+    "rotation_deg": 4.205589835390412,
+    "translation_mm": 8.792946548356817,
+    "phase_map_cycles": 0.16835816238339474
+   },
+   "cmr_point_tee_image": {
+    "rotation_deg": 17.77097561813049,
+    "translation_mm": 28.135485559393672,
+    "phase_map_cycles": 0.3574735639706629
+   },
+   "both_image": {
+    "rotation_deg": 37.60448917541244,
+    "translation_mm": 38.16217247787294,
+    "phase_map_cycles": 0.3210650201745776
+   }
+  },
+  "raw": {
+   "point_only": {
+    "rotation_deg": 3.531207988331544,
+    "translation_mm": 4.40153847186213,
+    "phase_map_cycles": 0.025935888158786807
+   },
+   "cmr_image_tee_point": {
+    "rotation_deg": 4.205590224263635,
+    "translation_mm": 8.792945159050184,
+    "phase_map_cycles": 0.1666995095061869
+   },
+   "cmr_point_tee_image": {
+    "rotation_deg": 17.754005770273956,
+    "translation_mm": 28.295377248096678,
+    "phase_map_cycles": 0.35591329636721747
+   },
+   "both_image": {
+    "rotation_deg": 37.00632413622781,
+    "translation_mm": 38.39528476684047,
+    "phase_map_cycles": 0.3191959694873879
+   }
+  },
+  "gauged": {
+   "point_only": {
+    "rotation_deg": 3.531207988331544,
+    "translation_mm": 4.40153847186213,
+    "phase_map_cycles": 0.025935888158786807
+   },
+   "cmr_image_tee_point": {
+    "rotation_deg": 3.590564557180879,
+    "translation_mm": 10.313506802885636,
+    "phase_map_cycles": 0.17139978008386275
+   },
+   "cmr_point_tee_image": {
+    "rotation_deg": 17.185721228074055,
+    "translation_mm": 24.557154653515944,
+    "phase_map_cycles": 0.4600461475039277
+   },
+   "both_image": {
+    "rotation_deg": 32.056904825895096,
+    "translation_mm": 31.230527926539054,
+    "phase_map_cycles": 0.2067786173654187
+   }
+  },
+  "september_code": {
+   "point_only": {
+    "rotation_deg": 3.531207988331544,
+    "translation_mm": 4.40153847186213,
+    "phase_map_cycles": 0.025935888158786807
+   },
+   "cmr_image_tee_point": {
+    "rotation_deg": 4.205590055095424,
+    "translation_mm": 8.79294577598603,
+    "phase_map_cycles": 0.16835816188693736
+   },
+   "cmr_point_tee_image": {
+    "rotation_deg": 18.01212975360816,
+    "translation_mm": 28.691972238404105,
+    "phase_map_cycles": 0.3680992882233256
+   },
+   "both_image": {
+    "rotation_deg": 33.67579524957371,
+    "translation_mm": 38.600831569499306,
+    "phase_map_cycles": 0.26452148970002
+   }
+  }
+ },
+ "paired_vs_point": {
+  "raw": {
+   "cmr_image_tee_point": {
+    "rotation_deg": {
+     "median_minus_point": 0.9224544817249355,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "translation_mm": {
+     "median_minus_point": 4.977811734725517,
+     "positive": 5,
+     "p_exact_sign_flip": 0.0625
+    },
+    "phase_map_cycles": {
+     "median_minus_point": 0.14204054888579895,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    }
+   },
+   "cmr_point_tee_image": {
+    "rotation_deg": {
+     "median_minus_point": 14.575196880797343,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "translation_mm": {
+     "median_minus_point": 25.15223901194979,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "phase_map_cycles": {
+     "median_minus_point": 0.3335434791614508,
+     "positive": 5,
+     "p_exact_sign_flip": 0.0625
+    }
+   },
+   "both_image": {
+    "rotation_deg": {
+     "median_minus_point": 32.275583572833426,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "translation_mm": {
+     "median_minus_point": 32.36672094102809,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "phase_map_cycles": {
+     "median_minus_point": 0.29326008132860104,
+     "positive": 5,
+     "p_exact_sign_flip": 0.09375
+    }
+   }
+  },
+  "gauged": {
+   "cmr_image_tee_point": {
+    "rotation_deg": {
+     "median_minus_point": 0.737173968356408,
+     "positive": 5,
+     "p_exact_sign_flip": 0.3125
+    },
+    "translation_mm": {
+     "median_minus_point": 6.6877618422206915,
+     "positive": 5,
+     "p_exact_sign_flip": 0.0625
+    },
+    "phase_map_cycles": {
+     "median_minus_point": 0.1467408194634748,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    }
+   },
+   "cmr_point_tee_image": {
+    "rotation_deg": {
+     "median_minus_point": 14.006912338597443,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "translation_mm": {
+     "median_minus_point": 21.414016417369055,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "phase_map_cycles": {
+     "median_minus_point": 0.43357950455947225,
+     "positive": 5,
+     "p_exact_sign_flip": 0.0625
+    }
+   },
+   "both_image": {
+    "rotation_deg": {
+     "median_minus_point": 27.470494805840595,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "translation_mm": {
+     "median_minus_point": 25.73321472775664,
+     "positive": 6,
+     "p_exact_sign_flip": 0.03125
+    },
+    "phase_map_cycles": {
+     "median_minus_point": 0.18440880015965203,
+     "positive": 4,
+     "p_exact_sign_flip": 0.125
+    }
+   }
+  }
+ },
+ "seconds_median": {
+  "point_only": 1.9,
+  "cmr_image_tee_point": 966.7,
+  "cmr_point_tee_image": 194.15,
+  "both_image": 1156.2
+ },
+ "max_abs_difference": {
+  "september_code_here_vs_stored": {
+   "point_only": {
+    "rotation_deg": 1.4355319155612278e-09,
+    "translation_mm": 2.6279862730405057e-09,
+    "phase_map_cycles": 2.586475478238981e-10
+   },
+   "cmr_image_tee_point": {
+    "rotation_deg": 5.075942253185417e-07,
+    "translation_mm": 1.330094551832417e-06,
+    "phase_map_cycles": 9.547336288218133e-08
+   },
+   "cmr_point_tee_image": {
+    "rotation_deg": 0.5845486996677032,
+    "translation_mm": 0.8087185961194336,
+    "phase_map_cycles": 0.14906609176561408
+   },
+   "both_image": {
+    "rotation_deg": 23.984539441111934,
+    "translation_mm": 13.620469466730732,
+    "phase_map_cycles": 0.19356765510349278
+   }
+  },
+  "current_raw_vs_september_code": {
+   "point_only": {
+    "rotation_deg": 0.0,
+    "translation_mm": 0.0,
+    "phase_map_cycles": 0.0
+   },
+   "cmr_image_tee_point": {
+    "rotation_deg": 0.011843807505997894,
+    "translation_mm": 0.01592553942668573,
+    "phase_map_cycles": 0.003317327137186965
+   },
+   "cmr_point_tee_image": {
+    "rotation_deg": 0.6269994560825083,
+    "translation_mm": 0.8682389869354665,
+    "phase_map_cycles": 0.1426713988747415
+   },
+   "both_image": {
+    "rotation_deg": 7.488657121871896,
+    "translation_mm": 12.998636757029573,
+    "phase_map_cycles": 0.1955352230717834
+   }
+  }
+ },
+ "september_rows": [
+  {
+   "arm": "both_image",
+   "gauge": "raw",
+   "sample": "sample-019a43ff852a847f",
+   "rotation_deg": 31.30334856770961,
+   "translation_mm": 37.802964427961875,
+   "phase_map_cycles": 0.01598898543349833,
+   "seconds": 1132.3
+  },
+  {
+   "arm": "both_image",
+   "gauge": "raw",
+   "sample": "sample-04595194ac6631f1",
+   "rotation_deg": 31.678856298816218,
+   "translation_mm": 40.43404095077175,
+   "phase_map_cycles": 0.2369153933287983,
+   "seconds": 1146.9
+  },
+  {
+   "arm": "both_image",
+   "gauge": "raw",
+   "sample": "sample-082fe8d96ea6c326",
+   "rotation_deg": 22.644276170331278,
+   "translation_mm": 20.64097750902008,
+   "phase_map_cycles": 0.03068210425913842,
+   "seconds": 1140.2
+  },
+  {
+   "arm": "both_image",
+   "gauge": "raw",
+   "sample": "sample-0c157b134ccf1050",
+   "rotation_deg": 35.6727342003312,
+   "translation_mm": 35.27694344555003,
+   "phase_map_cycles": 0.33982285072260066,
+   "seconds": 1144.7
+  },
+  {
+   "arm": "both_image",
+   "gauge": "raw",
+   "sample": "sample-17f7d0016b81620e",
+   "rotation_deg": 44.44240484793504,
+   "translation_mm": 39.39869871103674,
+   "phase_map_cycles": 0.29212758607124173,
+   "seconds": 1156.8
+  },
+  {
+   "arm": "both_image",
+   "gauge": "raw",
+   "sample": "sample-1fdc05c124193ab4",
+   "rotation_deg": 74.5485124324404,
+   "translation_mm": 2217072.694527279,
+   "phase_map_cycles": 0.4795899689488118,
+   "seconds": 1119.3
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "raw",
+   "sample": "sample-019a43ff852a847f",
+   "rotation_deg": 6.428101036213897,
+   "translation_mm": 24.670307567424643,
+   "phase_map_cycles": 0.13419001739909192,
+   "seconds": 945.3
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "raw",
+   "sample": "sample-04595194ac6631f1",
+   "rotation_deg": 4.526585378638711,
+   "translation_mm": 9.493345545459794,
+   "phase_map_cycles": 0.06259334211490297,
+   "seconds": 959.7
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "raw",
+   "sample": "sample-082fe8d96ea6c326",
+   "rotation_deg": 3.152403413947763,
+   "translation_mm": 3.2740513009978236,
+   "phase_map_cycles": 0.04706813623041628,
+   "seconds": 956.1
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "raw",
+   "sample": "sample-0c157b134ccf1050",
+   "rotation_deg": 4.931594377523829,
+   "translation_mm": 6.748556464840802,
+   "phase_map_cycles": 0.4129947334141111,
+   "seconds": 963.0
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "raw",
+   "sample": "sample-17f7d0016b81620e",
+   "rotation_deg": 2.0701086292620614,
+   "translation_mm": 8.092546006512267,
+   "phase_map_cycles": 0.2025263063747828,
+   "seconds": 953.0
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "raw",
+   "sample": "sample-1fdc05c124193ab4",
+   "rotation_deg": 3.884594731552138,
+   "translation_mm": 18.764424679265733,
+   "phase_map_cycles": 0.47934736277102175,
+   "seconds": 948.0
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "raw",
+   "sample": "sample-019a43ff852a847f",
+   "rotation_deg": 32.30273225879639,
+   "translation_mm": 47.20674444870697,
+   "phase_map_cycles": 0.1586603843082399,
+   "seconds": 63.4
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "raw",
+   "sample": "sample-04595194ac6631f1",
+   "rotation_deg": 20.354890205119244,
+   "translation_mm": 30.076231840934987,
+   "phase_map_cycles": 0.41607140693802036,
+   "seconds": 196.7
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "raw",
+   "sample": "sample-082fe8d96ea6c326",
+   "rotation_deg": 15.669369302097076,
+   "translation_mm": 9.986579947493068,
+   "phase_map_cycles": 0.46775560596706,
+   "seconds": 190.2
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "raw",
+   "sample": "sample-0c157b134ccf1050",
+   "rotation_deg": 6.3110109959091645,
+   "translation_mm": 27.307712635873223,
+   "phase_map_cycles": 0.39894526628498295,
+   "seconds": 194.3
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "raw",
+   "sample": "sample-17f7d0016b81620e",
+   "rotation_deg": 13.339453526125471,
+   "translation_mm": 9.36877476794689,
+   "phase_map_cycles": 0.33725331016166826,
+   "seconds": 195.6
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "raw",
+   "sample": "sample-1fdc05c124193ab4",
+   "rotation_deg": 71.58412250230676,
+   "translation_mm": 2217066.344791802,
+   "phase_map_cycles": 0.16947612281680235,
+   "seconds": 55.7
+  },
+  {
+   "arm": "point_only",
+   "gauge": "raw",
+   "sample": "sample-019a43ff852a847f",
+   "rotation_deg": 4.690088094670657,
+   "translation_mm": 8.478686480998478,
+   "phase_map_cycles": 0.030247181861922823,
+   "seconds": 1.9
+  },
+  {
+   "arm": "point_only",
+   "gauge": "raw",
+   "sample": "sample-04595194ac6631f1",
+   "rotation_deg": 4.401427007990888,
+   "translation_mm": 2.707835301667503,
+   "phase_map_cycles": 0.03386254651005788,
+   "seconds": 1.8
+  },
+  {
+   "arm": "point_only",
+   "gauge": "raw",
+   "sample": "sample-082fe8d96ea6c326",
+   "rotation_deg": 1.9561907709623376,
+   "translation_mm": 3.5632507995505414,
+   "phase_map_cycles": 0.017867294331416206,
+   "seconds": 1.9
+  },
+  {
+   "arm": "point_only",
+   "gauge": "raw",
+   "sample": "sample-0c157b134ccf1050",
+   "rotation_deg": 4.7713930321181115,
+   "translation_mm": 3.578441170626273,
+   "phase_map_cycles": 0.025668895032680272,
+   "seconds": 1.9
+  },
+  {
+   "arm": "point_only",
+   "gauge": "raw",
+   "sample": "sample-17f7d0016b81620e",
+   "rotation_deg": 1.4214123265145053,
+   "translation_mm": 5.2246357730979875,
+   "phase_map_cycles": 0.019070739378853063,
+   "seconds": 1.9
+  },
+  {
+   "arm": "point_only",
+   "gauge": "raw",
+   "sample": "sample-1fdc05c124193ab4",
+   "rotation_deg": 2.6609889686721995,
+   "translation_mm": 5.4958874160742175,
+   "phase_map_cycles": 0.026202881284893342,
+   "seconds": 1.7
+  }
+ ],
+ "rows": [
+  {
+   "arm": "both_image",
+   "gauge": "gauged",
+   "sample": "sample-019a43ff852a847f",
+   "rotation_deg": 31.303348567709904,
+   "translation_mm": 37.80296442796115,
+   "phase_map_cycles": 0.01598898543349833,
+   "seconds": 1151.2
+  },
+  {
+   "arm": "both_image",
+   "gauge": "gauged",
+   "sample": "sample-04595194ac6631f1",
+   "rotation_deg": 31.387881075348364,
+   "translation_mm": 35.09426857142952,
+   "phase_map_cycles": 0.39820924779146066,
+   "seconds": 1164.9
+  },
+  {
+   "arm": "both_image",
+   "gauge": "gauged",
+   "sample": "sample-082fe8d96ea6c326",
+   "rotation_deg": 23.424601965385104,
+   "translation_mm": 18.04370259826339,
+   "phase_map_cycles": 0.015598641401645352,
+   "seconds": 1165.0
+  },
+  {
+   "arm": "both_image",
+   "gauge": "gauged",
+   "sample": "sample-0c157b134ccf1050",
+   "rotation_deg": 32.725928576441824,
+   "translation_mm": 23.87730957706435,
+   "phase_map_cycles": 0.14278973043642879,
+   "seconds": 1166.0
+  },
+  {
+   "arm": "both_image",
+   "gauge": "gauged",
+   "sample": "sample-17f7d0016b81620e",
+   "rotation_deg": 33.81906773198515,
+   "translation_mm": 27.366787281648588,
+   "phase_map_cycles": 0.2707675042944086,
+   "seconds": 1156.0
+  },
+  {
+   "arm": "both_image",
+   "gauge": "gauged",
+   "sample": "sample-1fdc05c124193ab4",
+   "rotation_deg": 74.48126651893962,
+   "translation_mm": 2217072.555466687,
+   "phase_map_cycles": 0.33052387718319765,
+   "seconds": 1130.1
+  },
+  {
+   "arm": "both_image",
+   "gauge": "raw",
+   "sample": "sample-019a43ff852a847f",
+   "rotation_deg": 31.303348567709904,
+   "translation_mm": 37.80296442796115,
+   "phase_map_cycles": 0.01598898543349833,
+   "seconds": 1153.6
+  },
+  {
+   "arm": "both_image",
+   "gauge": "raw",
+   "sample": "sample-04595194ac6631f1",
+   "rotation_deg": 24.190199176944322,
+   "translation_mm": 27.43540419374218,
+   "phase_map_cycles": 0.4324506164005817,
+   "seconds": 1150.7
+  },
+  {
+   "arm": "both_image",
+   "gauge": "raw",
+   "sample": "sample-082fe8d96ea6c326",
+   "rotation_deg": 22.950623366169584,
+   "translation_mm": 20.423551010875055,
+   "phase_map_cycles": 0.030411765147557113,
+   "seconds": 1156.4
+  },
+  {
+   "arm": "both_image",
+   "gauge": "raw",
+   "sample": "sample-0c157b134ccf1050",
+   "rotation_deg": 42.70929970474572,
+   "translation_mm": 38.98760510571979,
+   "phase_map_cycles": 0.3078680617915781,
+   "seconds": 1167.7
+  },
+  {
+   "arm": "both_image",
+   "gauge": "raw",
+   "sample": "sample-17f7d0016b81620e",
+   "rotation_deg": 47.41256164253292,
+   "translation_mm": 42.63292743745178,
+   "phase_map_cycles": 0.3768623020228369,
+   "seconds": 1166.3
+  },
+  {
+   "arm": "both_image",
+   "gauge": "raw",
+   "sample": "sample-1fdc05c124193ab4",
+   "rotation_deg": 74.48126651893962,
+   "translation_mm": 2217072.555466687,
+   "phase_map_cycles": 0.33052387718319765,
+   "seconds": 1131.2
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "gauged",
+   "sample": "sample-019a43ff852a847f",
+   "rotation_deg": 6.4404113604552204,
+   "translation_mm": 24.72606181652738,
+   "phase_map_cycles": 0.13590704636627693,
+   "seconds": 970.2
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "gauged",
+   "sample": "sample-04595194ac6631f1",
+   "rotation_deg": 2.804025457137522,
+   "translation_mm": 12.533876005220703,
+   "phase_map_cycles": 0.09398850360661393,
+   "seconds": 968.6
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "gauged",
+   "sample": "sample-082fe8d96ea6c326",
+   "rotation_deg": 3.510030889572351,
+   "translation_mm": 2.7158792528837026,
+   "phase_map_cycles": 0.046176529570258695,
+   "seconds": 964.0
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "gauged",
+   "sample": "sample-0c157b134ccf1050",
+   "rotation_deg": 4.873698414081499,
+   "translation_mm": 7.1279241515144545,
+   "phase_map_cycles": 0.40262701413954116,
+   "seconds": 972.4
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "gauged",
+   "sample": "sample-17f7d0016b81620e",
+   "rotation_deg": 1.885651007110114,
+   "translation_mm": 8.093137600550568,
+   "phase_map_cycles": 0.20689251380144857,
+   "seconds": 970.3
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "gauged",
+   "sample": "sample-1fdc05c124193ab4",
+   "rotation_deg": 3.671098224789407,
+   "translation_mm": 16.676015329716805,
+   "phase_map_cycles": 0.4744434514963305,
+   "seconds": 959.4
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "raw",
+   "sample": "sample-019a43ff852a847f",
+   "rotation_deg": 6.416257228707899,
+   "translation_mm": 24.654382027997958,
+   "phase_map_cycles": 0.13087269026190496,
+   "seconds": 962.1
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "raw",
+   "sample": "sample-04595194ac6631f1",
+   "rotation_deg": 4.526585780921397,
+   "translation_mm": 9.49334351444131,
+   "phase_map_cycles": 0.06259328182291923,
+   "seconds": 969.2
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "raw",
+   "sample": "sample-082fe8d96ea6c326",
+   "rotation_deg": 3.1524034556581393,
+   "translation_mm": 3.2740513034534624,
+   "phase_map_cycles": 0.047068137808492394,
+   "seconds": 958.5
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "raw",
+   "sample": "sample-0c157b134ccf1050",
+   "rotation_deg": 4.931594376080475,
+   "translation_mm": 6.748556427303498,
+   "phase_map_cycles": 0.4129947346658648,
+   "seconds": 964.8
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "raw",
+   "sample": "sample-17f7d0016b81620e",
+   "rotation_deg": 2.0701086052685747,
+   "translation_mm": 8.092546803659056,
+   "phase_map_cycles": 0.20252632875046883,
+   "seconds": 963.3
+  },
+  {
+   "arm": "cmr_image_tee_point",
+   "gauge": "raw",
+   "sample": "sample-1fdc05c124193ab4",
+   "rotation_deg": 3.884594667605874,
+   "translation_mm": 18.76442455133917,
+   "phase_map_cycles": 0.4793473708572935,
+   "seconds": 971.8
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "gauged",
+   "sample": "sample-019a43ff852a847f",
+   "rotation_deg": 32.029429326661194,
+   "translation_mm": 47.11011616145595,
+   "phase_map_cycles": 0.015988985433498387,
+   "seconds": 64.0
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "gauged",
+   "sample": "sample-04595194ac6631f1",
+   "rotation_deg": 18.654868318588854,
+   "translation_mm": 24.716760420748408,
+   "phase_map_cycles": 0.45509132883020387,
+   "seconds": 198.5
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "gauged",
+   "sample": "sample-082fe8d96ea6c326",
+   "rotation_deg": 15.716574137559258,
+   "translation_mm": 9.97958241781877,
+   "phase_map_cycles": 0.4786442367748835,
+   "seconds": 192.6
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "gauged",
+   "sample": "sample-0c157b134ccf1050",
+   "rotation_deg": 6.529659805058428,
+   "translation_mm": 24.397548886283484,
+   "phase_map_cycles": 0.4760792583434179,
+   "seconds": 195.6
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "gauged",
+   "sample": "sample-17f7d0016b81620e",
+   "rotation_deg": 14.409513499984378,
+   "translation_mm": 12.061012712853664,
+   "phase_map_cycles": 0.4650009661776515,
+   "seconds": 197.1
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "gauged",
+   "sample": "sample-1fdc05c124193ab4",
+   "rotation_deg": 71.99186258984662,
+   "translation_mm": 2217067.213030789,
+   "phase_map_cycles": 0.16385721051653093,
+   "seconds": 56.0
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "raw",
+   "sample": "sample-019a43ff852a847f",
+   "rotation_deg": 32.029429326661194,
+   "translation_mm": 47.11011616145595,
+   "phase_map_cycles": 0.015988985433498387,
+   "seconds": 63.9
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "raw",
+   "sample": "sample-04595194ac6631f1",
+   "rotation_deg": 19.727890749036735,
+   "translation_mm": 29.217547408533072,
+   "phase_map_cycles": 0.4164832871848509,
+   "seconds": 198.6
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "raw",
+   "sample": "sample-082fe8d96ea6c326",
+   "rotation_deg": 15.780120791511173,
+   "translation_mm": 9.786547572936303,
+   "phase_map_cycles": 0.46244609390230884,
+   "seconds": 193.4
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "raw",
+   "sample": "sample-0c157b134ccf1050",
+   "rotation_deg": 6.590121426944922,
+   "translation_mm": 27.373207087660287,
+   "phase_map_cycles": 0.37832924604757945,
+   "seconds": 194.9
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "raw",
+   "sample": "sample-17f7d0016b81620e",
+   "rotation_deg": 13.171707885974369,
+   "translation_mm": 9.255492200473194,
+   "phase_map_cycles": 0.33349734668685543,
+   "seconds": 197.8
+  },
+  {
+   "arm": "cmr_point_tee_image",
+   "gauge": "raw",
+   "sample": "sample-1fdc05c124193ab4",
+   "rotation_deg": 71.99186258984662,
+   "translation_mm": 2217067.213030789,
+   "phase_map_cycles": 0.16385721051653093,
+   "seconds": 55.5
+  },
+  {
+   "arm": "point_only",
+   "gauge": "raw",
+   "sample": "sample-019a43ff852a847f",
+   "rotation_deg": 4.690088094670657,
+   "translation_mm": 8.478686480998478,
+   "phase_map_cycles": 0.030247181861922823,
+   "seconds": 1.9
+  },
+  {
+   "arm": "point_only",
+   "gauge": "raw",
+   "sample": "sample-04595194ac6631f1",
+   "rotation_deg": 4.401427007990888,
+   "translation_mm": 2.707835301667503,
+   "phase_map_cycles": 0.03386254651005788,
+   "seconds": 1.8
+  },
+  {
+   "arm": "point_only",
+   "gauge": "raw",
+   "sample": "sample-082fe8d96ea6c326",
+   "rotation_deg": 1.9561907709623376,
+   "translation_mm": 3.5632507995505414,
+   "phase_map_cycles": 0.017867294331416206,
+   "seconds": 1.9
+  },
+  {
+   "arm": "point_only",
+   "gauge": "raw",
+   "sample": "sample-0c157b134ccf1050",
+   "rotation_deg": 4.7713930321181115,
+   "translation_mm": 3.578441170626273,
+   "phase_map_cycles": 0.025668895032680272,
+   "seconds": 1.9
+  },
+  {
+   "arm": "point_only",
+   "gauge": "raw",
+   "sample": "sample-17f7d0016b81620e",
+   "rotation_deg": 1.4214123265145053,
+   "translation_mm": 5.2246357730979875,
+   "phase_map_cycles": 0.019070739378853063,
+   "seconds": 2.0
+  },
+  {
+   "arm": "point_only",
+   "gauge": "raw",
+   "sample": "sample-1fdc05c124193ab4",
+   "rotation_deg": 2.6609889686721995,
+   "translation_mm": 5.4958874160742175,
+   "phase_map_cycles": 0.026202881284893342,
+   "seconds": 1.7
+  }
+ ]
+}

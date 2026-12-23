@@ -231,7 +231,7 @@ def _check_reference(out: Path, published: Path | None, drawn: dict) -> dict:
 
 def compose(data: dict, drawn: dict, out: Path) -> None:
     plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Liberation Sans", "Arial", "DejaVu Sans"],
-                         "pdf.fonttype": 42, "ps.fonttype": 42})
+                         "font.size": 8, "pdf.fonttype": 42, "ps.fonttype": 42})
     s = drawn["supersample"]
     # One crop for every panel: the union of drawn pixels, padded.
     mask = np.zeros(drawn["images"][(ROWS[0][0], 0)].shape[:2], dtype=bool)
@@ -243,37 +243,36 @@ def compose(data: dict, drawn: dict, out: Path) -> None:
     left, right = max(xs.min() - pad, 0), min(xs.max() + pad, mask.shape[1])
     crop_w, crop_h = right - left, bottom - top
 
-    width = 7.0
-    # Text sizes are chosen for the paper's placed width (about 4.4 in, a 0.63 scale), so labels print
-    # at about 7 pt, near the journal's 8 pt footnote size.
-    label_w, gap, margin = 1.08, 0.04, 0.06
+    width = 324.4 / 72.27     # the paper's text width, so sizes here are the printed sizes: 8 pt text
+    label_w, gap, margin = 0.78, 0.03, 0.0
     cell_w = (width - label_w - margin) / 4
-    inset_w = 0.52
+    inset_w = 0.35
     main_w = cell_w - inset_w - 2 * gap
     main_h = main_w * crop_h / crop_w
     inset_h = inset_w * INSET[3] / INSET[2]
-    row_h = max(main_h, inset_h) + 0.24
-    header = 0.78
+    row_h = max(main_h, inset_h) + 0.165
+    header = 0.46
     height = header + row_h * len(ROWS) + 0.02
     fig = plt.figure(figsize=(width, height))
 
     def box(x, y, w, h):  # inches from the top left
         return [x / width, 1 - (y + h) / height, w / width, h / height]
 
-    handles = [Line2D([], [], color=ANTERIOR, lw=4, label="Anterior leaflet"),
-               Line2D([], [], color=POSTERIOR, lw=4, label="Posterior leaflet"),
-               Line2D([], [], color=SHARED_RING, lw=2.2, label="Chamber / shared annulus"),
-               Line2D([], [], color=VALVE_RING, lw=2.2, label="Separate valve annulus")]
-    fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False, fontsize=10.5,
-               bbox_to_anchor=(0.5 + 0.5 * label_w / width, 1.0), handlelength=1.6, columnspacing=1.6,
-               borderaxespad=0.1, labelspacing=0.25)
+    handles = [Line2D([], [], color=ANTERIOR, lw=3.2, label="Anterior leaflet"),
+               Line2D([], [], color=POSTERIOR, lw=3.2, label="Posterior leaflet"),
+               Line2D([], [], color=SHARED_RING, lw=1.8, label="Chamber / shared annulus"),
+               Line2D([], [], color=VALVE_RING, lw=1.8, label="Separate valve annulus")]
+    # Two lines: at 8 pt the four entries need about 5.1 in, more than the text width.
+    fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False,
+               bbox_to_anchor=(0.5, 1.0), handlelength=1.2, handletextpad=0.4, columnspacing=1.6,
+               borderaxespad=0.0, borderpad=0.1, labelspacing=0.2)
     for k, phase in enumerate(DRAWN):
-        fig.text((label_w + (k + 0.5) * cell_w) / width, 1 - 0.66 / height, f"Phase {data['phases'][phase]:.2f}",
-                 ha="center", va="center", fontsize=11)
+        fig.text((label_w + (k + 0.5) * cell_w) / width, 1 - 0.385 / height, f"Phase {data['phases'][phase]:.2f}",
+                 ha="center", va="center")
     column, row, w, h = (v * s for v in INSET)
     for r, (key, label, *_rest, valve_ring) in enumerate(ROWS):
         y = header + r * row_h
-        fig.text(0.02 / width, 1 - (y + main_h / 2) / height, label, ha="left", va="center", fontsize=11,
+        fig.text(0.0, 1 - (y + main_h / 2) / height, label, ha="left", va="center",
                  fontweight="bold", linespacing=1.05)
         edge = "#666666" if key == "reference" else ("#b85450" if valve_ring else "#82b366")
         for k, phase in enumerate(DRAWN):
@@ -281,9 +280,9 @@ def compose(data: dict, drawn: dict, out: Path) -> None:
             x = label_w + k * cell_w + gap
             main = fig.add_axes(box(x, y, main_w, main_h))
             main.imshow(Image.fromarray(image[top:bottom, left:right]).resize(
-                (int(main_w * 600), int(main_h * 600)), Image.LANCZOS), interpolation="none")
+                (int(main_w * 900), int(main_h * 900)), Image.LANCZOS), interpolation="none")
             main.set_axis_off()
-            scale = (int(main_w * 600)) / crop_w
+            scale = (int(main_w * 900)) / crop_w
             main.add_patch(Rectangle(((column - left) * scale, (row - top) * scale), w * scale, h * scale,
                                      fill=False, ec=edge, lw=0.7))
             inset = fig.add_axes(box(x + main_w + gap, y + (main_h - inset_h) / 2, inset_w, inset_h))
@@ -296,9 +295,9 @@ def compose(data: dict, drawn: dict, out: Path) -> None:
                 inset.add_artist(ConnectionPatch(xyA=corner_main, coordsA=main.transData, xyB=corner_inset,
                                                  coordsB=inset.transData, color=edge, lw=0.5))
             if key != "reference":
-                fig.text((label_w + (k + 0.5) * cell_w) / width, 1 - (y + main_h + 0.02) / height,
-                         "Mean gap %.2f mm" % drawn["separations"][key][k], ha="center", va="top", fontsize=10)
-    fig.savefig(out / "fig_qualitative_comparison_extended.pdf", dpi=600)
+                fig.text((label_w + (k + 0.5) * cell_w) / width, 1 - (y + main_h + 0.01) / height,
+                         "Gap %.2f mm" % drawn["separations"][key][k], ha="center", va="top")
+    fig.savefig(out / "fig_qualitative_comparison_extended.pdf", dpi=900)
     fig.savefig(out / "fig_qualitative_comparison_extended.png", dpi=200)
     plt.close(fig)
 
