@@ -58,13 +58,17 @@ def fit_one(task: tuple[int, str, str, str]) -> str:
         return f"{target.name} kept"
 
     from rooted4d.experiments.benchmark_eval import benchmark_problem, fit_benchmark_model, sample_paths
-    from rooted4d.inference import image_evidence
+    from rooted4d.inference import image_evidence, joint
     from rooted4d.inference.joint import fit_joint_scene
     from rooted4d.inference.problem import pose_errors
     from rooted4d.motion import circular_distance
 
+    # Set for every fit, never left over: a pooled worker runs many fits, and one that had run a raw
+    # fit would otherwise run its later gauged fits raw as well.
     if gauge == "raw":  # the image residuals before E120: geometry from the ungauged session blocks
         image_evidence._apply_gauges = lambda parameters, model, config: parameters
+    else:
+        image_evidence._apply_gauges = joint._apply_gauges
 
     model, _ = fit_benchmark_model(ROOT, n_modes=N_MODES, n_motion=4, n_session=2)
     path = sample_paths(ROOT, "test")[index]
@@ -83,7 +87,7 @@ def fit_one(task: tuple[int, str, str, str]) -> str:
     row = {"arm": arm, "gauge": gauge, "sample": path.stem,
            "rotation_deg": float(errors["rotation_deg"]), "translation_mm": float(errors["translation_mm"]),
            "phase_map_cycles": float(np.median(circular_distance(mapped, true_phases[frames]))),
-           "seconds": round(seconds, 1)}
+           "seconds": round(seconds, 1), "process": os.getpid()}
     partial = target.with_suffix(".tmp")
     partial.write_text(json.dumps(row))
     partial.rename(target)
