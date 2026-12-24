@@ -1,0 +1,177 @@
+{
+ "source": "per-sample test rows of the intervention study (E92) on the 96-node realistic-session benchmark, results/e100/v4n96o/e92/<digest>/shard_*.jsonl on Delta",
+ "statistic": "median over 60 test samples of attachment_residual_mm",
+ "note": "descriptive; this column was not part of the pre-specified analysis; computed 2026-12-23",
+ "levels": {
+  "e100-v4n96o-e92-translation-3": {
+   "S/late_fusion_trajectory": {
+    "median": 2.065052494587709,
+    "p25": 1.6547920212674185,
+    "p75": 2.7516897771751463,
+    "max": 4.895140486133371,
+    "samples": 60
+   },
+   "S/joint": {
+    "median": 0.0,
+    "p25": 0.0,
+    "p75": 0.0,
+    "max": 0.0,
+    "samples": 60
+   },
+   "rows": "2280861c17620d8e"
+  },
+  "e100-v4n96o-e92-rotation-0.28": {
+   "S/late_fusion_trajectory": {
+    "median": 2.0853783922671383,
+    "p25": 1.5943784243182009,
+    "p75": 2.7213669730410075,
+    "max": 5.385493845350908,
+    "samples": 60
+   },
+   "S/joint": {
+    "median": 0.0,
+    "p25": 0.0,
+    "p75": 0.0,
+    "max": 0.0,
+    "samples": 60
+   },
+   "rows": "32a50a19abfdac35"
+  },
+  "e100-v4n96o": {
+   "S/late_fusion_trajectory": {
+    "median": 2.076598089164591,
+    "p25": 1.6403403387266735,
+    "p75": 2.7214349684221695,
+    "max": 5.064881207708154,
+    "samples": 60
+   },
+   "S/joint": {
+    "median": 0.0,
+    "p25": 0.0,
+    "p75": 0.0,
+    "max": 0.0,
+    "samples": 60
+   },
+   "rows": "512765072b58ae39"
+  },
+  "e100-v4n96o-e92-rotation-0.07": {
+   "S/late_fusion_trajectory": {
+    "median": 2.0570779752514934,
+    "p25": 1.644786828791439,
+    "p75": 2.7203434735288994,
+    "max": 5.407935135803953,
+    "samples": 60
+   },
+   "S/joint": {
+    "median": 0.0,
+    "p25": 0.0,
+    "p75": 0.0,
+    "max": 0.0,
+    "samples": 60
+   },
+   "rows": "51717e7c2514a336"
+  },
+  "e100-v4n96o-e92-session-0.5": {
+   "S/late_fusion_trajectory": {
+    "median": 1.4301915660556137,
+    "p25": 1.126892355254455,
+    "p75": 1.6687348208451187,
+    "max": 2.6288474477391617,
+    "samples": 60
+   },
+   "S/joint": {
+    "median": 0.0,
+    "p25": 0.0,
+    "p75": 0.0,
+    "max": 0.0,
+    "samples": 60
+   },
+   "rows": "a5f86735854c1dee"
+  },
+  "e100-v4n96o-e92-translation-18": {
+   "S/late_fusion_trajectory": {
+    "median": 2.092322220669864,
+    "p25": 1.5515615122468205,
+    "p75": 2.7326277682082747,
+    "max": 5.064769611461415,
+    "samples": 60
+   },
+   "S/joint": {
+    "median": 0.0,
+    "p25": 0.0,
+    "p75": 0.0,
+    "max": 0.0,
+    "samples": 60
+   },
+   "rows": "bd4feefc5101e8c5"
+  },
+  "e100-v4n96o-e92-phase-0.1": {
+   "S/late_fusion_trajectory": {
+    "median": 2.048191910491944,
+    "p25": 1.592651494965427,
+    "p75": 2.690311471325316,
+    "max": 5.282979473318619,
+    "samples": 60
+   },
+   "S/joint": {
+    "median": 0.0,
+    "p25": 0.0,
+    "p75": 0.0,
+    "max": 0.0,
+    "samples": 60
+   },
+   "rows": "c117fe3ec2e027ba"
+  },
+  "e100-v4n96o-e92-phase-0.4": {
+   "S/late_fusion_trajectory": {
+    "median": 2.042664961956252,
+    "p25": 1.5613218576117411,
+    "p75": 2.765072200896528,
+    "max": 5.130942446514297,
+    "samples": 60
+   },
+   "S/joint": {
+    "median": 0.0,
+    "p25": 0.0,
+    "p75": 0.0,
+    "max": 0.0,
+    "samples": 60
+   },
+   "rows": "caa5217771b78b7f"
+  },
+  "e100-v4n96o-e92-session-2": {
+   "S/late_fusion_trajectory": {
+    "median": 3.532584571937498,
+    "p25": 2.721074033863335,
+    "p75": 4.7854817667749145,
+    "max": 9.609785808750878,
+    "samples": 60
+   },
+   "S/joint": {
+    "median": 0.0,
+    "p25": 0.0,
+    "p75": 0.0,
+    "max": 0.0,
+    "samples": 60
+   },
+   "rows": "e891ebaab2eba4fb"
+  },
+  "e100-v4n96o-e92-session-0": {
+   "S/late_fusion_trajectory": {
+    "median": 1.0271058090475336,
+    "p25": 0.8345659367977749,
+    "p75": 1.1616349250822644,
+    "max": 1.9616148691860076,
+    "samples": 60
+   },
+   "S/joint": {
+    "median": 0.0,
+    "p25": 0.0,
+    "p75": 0.0,
+    "max": 0.0,
+    "samples": 60
+   },
+   "rows": "f0285648cb2353c9"
+  }
+ }
+}

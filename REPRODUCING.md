@@ -111,8 +111,8 @@ The studies behind the main-text tables:
 The chamber–valve measurements (Supplementary Table S13) come from E90
 (`e90_relational.py`).
 
-Three post hoc controls were added after a review, each with its design fixed
-before its fits. They run from `submit_e123_e125.sbatch` with
+Three post hoc controls were added after the other results were known, each
+with its design fixed before its fits. They run from `submit_e123_e125.sbatch` with
 `R4D_EXPERIMENT` set to the study:
 
 | Supplement | Study | Driver |
@@ -123,6 +123,13 @@ before its fits. They run from `submit_e123_e125.sbatch` with
 
 Their reports are in `results/benchmark/E123/` to `E126/`; E126 also keeps
 its per-sample test rows.
+
+Late fusion's attachment gap at each level of the intervention study
+(Supplementary Section S14.1) is in
+`results/benchmark/E92/E92_late_fusion_gap.json`. It is descriptive: the gap
+was not among that study's endpoints. `late_fusion_gap.py` in the same folder
+computed it from the study's per-sample rows on the 96-node
+realistic-session benchmark; those rows are not in this repository.
 
 - **Order.** Later studies read the fits of earlier ones from a results root
   (`R4D_RESULTS` or `R4D_E88_OUT`). Run the main chain on a benchmark before
