@@ -48,6 +48,7 @@ from .published_fusion import _failure, _mean_and_p95
 from .trajectory_registration import (
     inverse_phase,
     register_trajectories,
+    register_trajectory_arrays,
     registered_interface_gap,
     session_free_trajectory,
 )
@@ -336,10 +337,66 @@ def _coordinates(rows: np.ndarray) -> np.ndarray:
     return (3 * np.asarray(rows)[:, None] + np.arange(3)[None]).ravel()
 
 
+def register_gpmm_timing(model, observations, alignment: StartingAlignment, kernel: np.ndarray,
+                         noise: float, config: SolverConfig):
+    """Timing and pose of the TEE recording against the CMR-only posterior (E125).
+
+    The reference trajectory is the GP posterior mean of each visible CMR frame
+    given the CMR points alone, read at the vertices both modalities observe
+    and interpolated over the cycle. The TEE points at those vertices, placed
+    by the shared start, are registered to it with late fusion's routine: a
+    rigid map, a phase offset and the monotone warp, after the same coarse
+    search over offsets. No TEE point enters the reference, so a pairing
+    cannot confirm itself.
+    """
+
+    template = model.template_physical
+    n = len(template)
+    cmr_vertices = np.asarray(observations.cmr_vertices)
+    tee_vertices = np.asarray(observations.tee_vertices)
+    common = np.intersect1d(cmr_vertices, tee_vertices)
+    if len(common) < 3:
+        raise ValueError("fewer than three vertices are observed by both modalities")
+    cmr_rows = model.observation_rows(cmr_vertices)
+    observed = _coordinates(cmr_rows)
+    factor = np.linalg.cholesky(kernel[np.ix_(observed, observed)] + noise ** 2 * np.eye(len(observed)))
+    cmr_phases = np.mod(np.asarray(observations.cmr_times, dtype=np.float64), 1.0)
+    residual = (np.asarray(observations.cmr_points, dtype=np.float64) - template[cmr_rows]).reshape(len(cmr_phases), -1)
+    alpha = np.linalg.solve(factor.T, np.linalg.solve(factor, residual.T))
+    common_rows = model.observation_rows(common)
+    order = np.argsort(cmr_phases)
+    deformation = (kernel[:, observed] @ alpha).T.reshape(len(cmr_phases), n, 3)[order][:, common_rows]
+    known = cmr_phases[order]
+
+    def reference(phases: np.ndarray) -> np.ndarray:
+        return template[common_rows][None] + circular_interpolate(known, deformation, phases)
+
+    start = RigidTransform.from_axis_angle(alignment.pose_axis_angle, alignment.pose_translation).inverse()
+    columns = np.searchsorted(tee_vertices, common) if np.all(np.diff(tee_vertices) > 0) else np.array(
+        [int(np.flatnonzero(tee_vertices == v)[0]) for v in common])
+    tee_points = np.asarray(observations.tee_points, dtype=np.float64)[:, columns]
+    moving = start.apply(tee_points.reshape(-1, 3)).reshape(tee_points.shape)
+    registration = register_trajectory_arrays(
+        reference, moving, config, knots=model.n_phase_nodes,
+        phases=np.asarray(observations.tee_times, dtype=np.float64))
+    G = registration.transform
+    rigid = RigidTransform(G.rotation @ start.rotation, G.rotation @ start.translation + G.translation)
+    return registration.warp, rigid, registration
+
+
 def fit_gpmm_fusion(model, observations, alignment: StartingAlignment, *, gaussian_scale: float,
                     gaussian_width: float, noise: float, iterations: int = 25,
-                    scale_floor: float = 0.005) -> dict:
-    """Per-frame GP posterior means and one rigid map from the TEE frame, alternated."""
+                    scale_floor: float = 0.005, timing: str = "start",
+                    config: SolverConfig | None = None) -> dict:
+    """Per-frame GP posterior means and one rigid map from the TEE frame, alternated.
+
+    ``timing="start"`` keeps the shared start's phase offset, as E115 ran it.
+    ``timing="registered"`` (E125) first estimates the offset, the warp and the
+    pose with :func:`register_gpmm_timing`.
+    """
+
+    if timing not in ("start", "registered"):
+        raise ValueError(f"unknown timing: {timing}")
 
     template = model.template_physical
     n = len(template)
@@ -350,7 +407,13 @@ def fit_gpmm_fusion(model, observations, alignment: StartingAlignment, *, gaussi
     factor = np.linalg.cholesky(kernel[np.ix_(observed, observed)] + noise ** 2 * np.eye(len(observed)))
     cross = kernel[:, observed]
 
-    timing = MonotoneCircularPhaseWarp(np.zeros(model.n_phase_nodes), offset=alignment.phase_offset)
+    registered = None
+    if timing == "registered":
+        if config is None:
+            raise ValueError("registered timing needs the solver configuration")
+        timing, registered, registration = register_gpmm_timing(model, observations, alignment, kernel, noise, config)
+    else:
+        timing = MonotoneCircularPhaseWarp(np.zeros(model.n_phase_nodes), offset=alignment.phase_offset)
     tee_phases = np.asarray(timing.evaluate(np.asarray(observations.tee_times)), dtype=np.float64)
     cmr_phases = np.mod(np.asarray(observations.cmr_times, dtype=np.float64), 1.0)
     pairing = np.array([int(np.argmin(circular_distance(tee_phases, np.full_like(tee_phases, tau))))
@@ -369,13 +432,18 @@ def fit_gpmm_fusion(model, observations, alignment: StartingAlignment, *, gaussi
 
     # The shared start's TEE pose, inverted: TEE frame to CMR frame, as in E114's model-based fusion.
     rigid = RigidTransform.from_axis_angle(alignment.pose_axis_angle, alignment.pose_translation).inverse()
+    if registered is not None:
+        rigid = registered
     for _ in range(iterations):
         deformation = posterior(rigid)
         rigid = kabsch(flat_tee, (template[tee_rows][None] + deformation[:, tee_rows]).reshape(-1, 3))
     deformation = posterior(rigid)
     order = np.argsort(cmr_phases)
-    return {"phases": cmr_phases[order], "deformations": deformation[order], "rigid": rigid,
-            "timing": timing, "pairing": pairing}
+    out = {"phases": cmr_phases[order], "deformations": deformation[order], "rigid": rigid,
+           "timing": timing, "pairing": pairing}
+    if registered is not None:
+        out["timing_registration_rms_mm"] = float(registration.rms_mm)
+    return out
 
 
 def circular_interpolate(known: np.ndarray, values: np.ndarray, phases: np.ndarray) -> np.ndarray:
@@ -439,8 +507,12 @@ def run_gpmm_fusion(
     alignment: StartingAlignment | None,
     grid: list[tuple[float, float, float]],
     iterations: int = 25,
+    timing: str = "start",
 ) -> ArmResult:
-    """``grid`` lists (Gaussian scale, Gaussian width, noise) in mm; the first is the arm's."""
+    """``grid`` lists (Gaussian scale, Gaussian width, noise) in mm; the first is the arm's.
+
+    ``timing`` is :func:`fit_gpmm_fusion`'s: ``"start"`` (E115) or ``"registered"`` (E125).
+    """
 
     if alignment is None:
         return _failure("gpmm_fusion", "needs_the_input_derived_start")
@@ -450,8 +522,11 @@ def run_gpmm_fusion(
         try:
             fit = fit_gpmm_fusion(problem.model, problem.observations, alignment,
                                   gaussian_scale=float(scale), gaussian_width=float(width), noise=float(noise),
-                                  iterations=iterations, scale_floor=config.identity_prior_scale_floor)
+                                  iterations=iterations, scale_floor=config.identity_prior_scale_floor,
+                                  timing=timing, config=config)
             by_config[name] = score_gpmm_fusion(fit, problem.model, problem.observations, problem.truth, config)
+            if "timing_registration_rms_mm" in fit:
+                by_config[name]["timing_registration_rms_mm"] = fit["timing_registration_rms_mm"]
         except np.linalg.LinAlgError:
             by_config[name] = {"heldout_cmr_mm": float("nan"), "heldout_tee_mm": float("nan")}
     first = grid[0]
@@ -473,5 +548,5 @@ def run_gpmm_fusion(
         heldout_cmr_p95_mm=primary.get("heldout_cmr_p95_mm"),
         heldout_tee_p95_mm=primary.get("heldout_tee_p95_mm"),
         phase_map_cycles=primary.get("phase_map_cycles"),
-        extras={"by_config": by_config, "grid": [list(map(float, g)) for g in grid]},
+        extras={"by_config": by_config, "grid": [list(map(float, g)) for g in grid], "timing": timing},
     )

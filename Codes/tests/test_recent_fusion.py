@@ -136,6 +136,25 @@ class ArmsTest(unittest.TestCase):
             self.assertTrue(np.isfinite(getattr(result, key)), key)
         self.assertEqual(set(result.extras["by_config"]), {"0,0,1", "2,20,0.5"})
 
+    def test_gpmm_timing_is_the_starts_unless_registered(self):
+        options = {"grid": [[2.0, 20.0, 0.5]], "iterations": 5}
+        default = run_arm("gpmm_fusion", self.problem, self.config, alignment=self.alignment, options=options)
+        start = run_arm("gpmm_fusion", self.problem, self.config, alignment=self.alignment,
+                        options=dict(options, timing="start"))
+        for key in ("heldout_cmr_mm", "heldout_tee_mm", "rotation_deg", "phase_map_cycles"):
+            self.assertEqual(getattr(default, key), getattr(start, key), key)
+        self.assertEqual(default.extras["timing"], "start")
+
+    def test_registered_gpmm_timing_stays_attached_and_recovers_the_phase_map(self):
+        options = {"grid": [[2.0, 20.0, 0.5]], "iterations": 5}
+        start = run_arm("gpmm_fusion", self.problem, self.config, alignment=self.alignment, options=options)
+        registered = run_arm("gpmm_fusion", self.problem, self.config, alignment=self.alignment,
+                             options=dict(options, timing="registered"))
+        self.assertTrue(registered.succeeded)
+        self.assertLess(registered.attachment_residual_mm, 1e-9)
+        self.assertLess(registered.phase_map_cycles, start.phase_map_cycles)
+        self.assertTrue(np.isfinite(registered.extras["by_config"]["2,20,0.5"]["timing_registration_rms_mm"]))
+
     def test_the_gpmm_kernel_is_a_covariance(self):
         kernel = gpmm_kernel(self.model, 2.0, 20.0, 0.005)
         np.testing.assert_allclose(kernel, kernel.T, atol=1e-9)

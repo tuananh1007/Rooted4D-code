@@ -1,0 +1,13 @@
+{
+  "experiment": "E124",
+  "protocol": "Docs/E124_FIELD_WIDTH_PROTOCOL_2026-12-23.md",
+  "split": "test",
+  "post_hoc": true,
+  "statistic": "E62, 20000 identity resamples, seed 20260910",
+  "ran": false,
+  "benchmarks": {},
+  "check": {
+    "arms": {},
+    "passed": true
+  }
+}

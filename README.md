@@ -44,7 +44,8 @@ python Codes/scripts/experiments/main_table.py v3n96o     # the same rows on the
 
 - **What it does.** Recomputes every row's medians from the per-sample test
   rows in `results/benchmark/`: late fusion and Rooted4D (E100), late fusion +
-  BCPD and GPMM fusion (E115), and the field variants (E116, E119).
+  BCPD and GPMM fusion (E115), GPMM fusion with registered timing (E126, the
+  post hoc control of Table 2), and the field variants (E116, E119).
 - **What it checks.** The medians against the study reports and against the
   values printed in the paper, and Rooted4D + shared field sample by sample
   against the reference rows of step 3, ending with `passed`.

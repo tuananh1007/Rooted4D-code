@@ -1,0 +1,46 @@
+{
+  "experiment": "E126",
+  "protocol": "Docs/E126_GPMM_GRID_PROTOCOL_2026-12-23.md",
+  "key": "v4n96o",
+  "benchmark": "data/derived/e100-v4n96o",
+  "split": "test",
+  "start": "input_derived",
+  "models": {
+    "G": {
+      "builder": "global",
+      "n_modes": 48
+    }
+  },
+  "base_config": {
+    "covariance_aware_identity_prior": true,
+    "fourier_order": 3,
+    "identity_prior_scale_floor": 0.005,
+    "max_iterations": 40,
+    "session_includes_offset": true,
+    "session_order": 1
+  },
+  "frozen_from": "/work/nvme/bhio/avu2/Rooted4D/results/e100/v4n96o/test/bd364644c4605d9d",
+  "variants": [
+    {
+      "name": "GPMM-G/retimed",
+      "arm": "gpmm_fusion",
+      "model": "G",
+      "options": {
+        "grid": [
+          [
+            8.0,
+            10.0,
+            0.5
+          ],
+          [
+            64.0,
+            10.0,
+            1.0
+          ]
+        ],
+        "iterations": 25,
+        "timing": "registered"
+      }
+    }
+  ]
+}

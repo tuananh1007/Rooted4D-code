@@ -1,0 +1,10 @@
+e100-v4n96o train 180 template max 5.684341886080802e-14 | motion [0.1, 0.115, 0.129] | motion+half session (cos phase only) [0.119, 0.163, 0.301]
+e100-v4n96o test 60 template max 2.131628207280301e-14 | motion [0.1, 0.113, 0.126] | motion+half session (cos phase only) [0.119, 0.173, 0.339]
+  training ring normals: max angle from the first (deg) 0.0
+  mean ring off plane 8.881784197001252e-15 ; mean + 20 mm-RMS of each of 12 ring modes, max off plane 5.2749051956324176e-14
+e100-v3n96o train 180 template max 5.684341886080802e-14 | motion [0.1, 0.115, 0.129] | motion+half session (cos phase only) [0.1, 0.115, 0.129]
+e100-v3n96o test 60 template max 2.131628207280301e-14 | motion [0.1, 0.113, 0.126] | motion+half session (cos phase only) [0.1, 0.113, 0.126]
+  training ring normals: max angle from the first (deg) 0.0
+  mean ring off plane 8.881784197001252e-15 ; mean + 20 mm-RMS of each of 12 ring modes, max off plane 5.2749051956324176e-14
+heart donors 150 off plane [0.0, 0.0, 0.0] max 5.684341886080802e-14
+valve donors 175 off plane [1.246, 3.112, 5.727] max 7.498509530587526

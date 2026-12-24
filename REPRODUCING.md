@@ -103,13 +103,26 @@ The studies behind the main-text tables:
 | Table | Study | Start from |
 |---|---|---|
 | 1, shape spaces | E100 (the structured and global spaces under exact coupling) | the E100 chain of Table 2; `e100_manuscript_tables.py` prints the rows from its reports |
-| 2, fusion | E100 (Rooted4D, late fusion, the other comparisons), E115 (BCPD, GPMM) | `submit_chain.sbatch` with `R4D_CHAIN_SCRIPT=Codes/scripts/experiments/e100_rebuild.py` and `R4D_KEY=<key>`, then `submit_e115.sbatch` |
+| 2, fusion | E100 (Rooted4D, late fusion, the other comparisons), E115 (BCPD, GPMM), E125 and E126 (GPMM fusion with registered timing, a post hoc control) | `submit_chain.sbatch` with `R4D_CHAIN_SCRIPT=Codes/scripts/experiments/e100_rebuild.py` and `R4D_KEY=<key>`, then `submit_e115.sbatch`, then `submit_e123_e125.sbatch` with `R4D_EXPERIMENT=e125` and again with `e126` |
 | 3, residual field | E116 (Rooted4D with either field), E119 (late fusion with either field) | `submit_e116.sbatch`, then `submit_e119.sbatch` |
 | 4, real ACDC chamber | E36 (Rooted4D), E37–E39 (GHDHeart), E43–E49 (TetHeart) | `e36_image_input_chamber.py`; `submit_ghdheart*.sbatch`, then `e39_ghdheart_comparison.py`; `submit_tetheart_*.sbatch`, then `e49c_tetheart_comparison.py` |
 | 5, MITEA | E99, E117 | `e99_mitea_segmenter.py`, `e99_mitea_fusion.py`, `e117_mitea_field.py` |
 
-The chamber–valve measurements (Supplementary Table S12) come from E90
+The chamber–valve measurements (Supplementary Table S13) come from E90
 (`e90_relational.py`).
+
+Three post hoc controls were added after a review, each with its design fixed
+before its fits. They run from `submit_e123_e125.sbatch` with
+`R4D_EXPERIMENT` set to the study:
+
+| Supplement | Study | Driver |
+|---|---|---|
+| S14.2, motion outside the fitted temporal order and correlated noise | E123 | `e123_stress_test.py` (the variants are built by `Codes/rooted4d/synthetic/stress.py`) |
+| S2.4, residual-field widths below 5 mm | E124 | `e124_field_width.py` |
+| S2.3, GPMM fusion with registered timing | E125 (first grid), E126 (widened grid; the row in Table 2) | `e125_gpmm_timing.py`, `e126_gpmm_grid.py` |
+
+Their reports are in `results/benchmark/E123/` to `E126/`; E126 also keeps
+its per-sample test rows.
 
 - **Order.** Later studies read the fits of earlier ones from a results root
   (`R4D_RESULTS` or `R4D_E88_OUT`). Run the main chain on a benchmark before

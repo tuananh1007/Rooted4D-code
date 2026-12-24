@@ -1,0 +1,780 @@
+{
+  "experiment": "E124",
+  "protocol": "Docs/E124_FIELD_WIDTH_PROTOCOL_2026-12-23.md",
+  "split": "val",
+  "post_hoc": true,
+  "rule": "E116's: sum of the median held-out CMR and TEE errors, per pipeline, field and primary",
+  "widths_mm": [
+    1.25,
+    2.5,
+    5.0,
+    10.0,
+    20.0,
+    40.0,
+    80.0
+  ],
+  "new_widths_mm": [
+    1.25,
+    2.5
+  ],
+  "selection": {
+    "v4n96o": {
+      "rooted4d": {
+        "shared": [
+          "shared",
+          4.0,
+          0.5,
+          5.0
+        ],
+        "session": [
+          "session",
+          4.0,
+          0.5,
+          5.0
+        ]
+      },
+      "late_fusion": {
+        "shared": [
+          "shared",
+          4.0,
+          0.5,
+          5.0
+        ],
+        "session": [
+          "session",
+          2.0,
+          0.5,
+          5.0
+        ]
+      }
+    },
+    "v3n96o": {
+      "rooted4d": {
+        "shared": [
+          "shared",
+          4.0,
+          0.5,
+          5.0
+        ],
+        "session": [
+          "session",
+          2.0,
+          0.5,
+          5.0
+        ]
+      },
+      "late_fusion": {
+        "shared": [
+          "shared",
+          4.0,
+          0.5,
+          5.0
+        ],
+        "session": [
+          "session",
+          2.0,
+          0.5,
+          5.0
+        ]
+      }
+    }
+  },
+  "frozen": {
+    "v4n96o": {
+      "rooted4d": {
+        "shared": [
+          "shared",
+          4.0,
+          0.5,
+          5.0
+        ],
+        "session": [
+          "session",
+          4.0,
+          0.5,
+          5.0
+        ]
+      },
+      "late_fusion": {
+        "shared": [
+          "shared",
+          4.0,
+          0.5,
+          5.0
+        ],
+        "session": [
+          "session",
+          2.0,
+          0.5,
+          5.0
+        ]
+      }
+    },
+    "v3n96o": {
+      "rooted4d": {
+        "shared": [
+          "shared",
+          4.0,
+          0.5,
+          5.0
+        ],
+        "session": [
+          "session",
+          2.0,
+          0.5,
+          5.0
+        ]
+      },
+      "late_fusion": {
+        "shared": [
+          "shared",
+          4.0,
+          0.5,
+          5.0
+        ],
+        "session": [
+          "session",
+          2.0,
+          0.5,
+          5.0
+        ]
+      }
+    }
+  },
+  "changed": {
+    "v4n96o": {
+      "rooted4d": {
+        "shared": false,
+        "session": false
+      },
+      "late_fusion": {
+        "shared": false,
+        "session": false
+      }
+    },
+    "v3n96o": {
+      "rooted4d": {
+        "shared": false,
+        "session": false
+      },
+      "late_fusion": {
+        "shared": false,
+        "session": false
+      }
+    }
+  },
+  "at_lower_edge": {
+    "v4n96o": {
+      "rooted4d": {
+        "shared": false,
+        "session": false
+      },
+      "late_fusion": {
+        "shared": false,
+        "session": false
+      }
+    },
+    "v3n96o": {
+      "rooted4d": {
+        "shared": false,
+        "session": false
+      },
+      "late_fusion": {
+        "shared": false,
+        "session": false
+      }
+    }
+  },
+  "by_width": {
+    "v4n96o": {
+      "rooted4d": {
+        "shared": {
+          "1.25": {
+            "sum": 2.127364435840737,
+            "setting": [
+              "shared",
+              1.0,
+              0.5,
+              1.25
+            ]
+          },
+          "2.5": {
+            "sum": 1.893005854036117,
+            "setting": [
+              "shared",
+              1.0,
+              0.5,
+              2.5
+            ]
+          },
+          "5": {
+            "sum": 1.8507858829390287,
+            "setting": [
+              "shared",
+              4.0,
+              0.5,
+              5.0
+            ]
+          },
+          "10": {
+            "sum": 1.902794633032949,
+            "setting": [
+              "shared",
+              64.0,
+              0.5,
+              10.0
+            ]
+          },
+          "20": {
+            "sum": 1.9914452079048006,
+            "setting": [
+              "shared",
+              64.0,
+              1.0,
+              20.0
+            ]
+          },
+          "40": {
+            "sum": 2.2346944580466785,
+            "setting": [
+              "shared",
+              64.0,
+              16.0,
+              40.0
+            ]
+          },
+          "80": {
+            "sum": 2.478542323644187,
+            "setting": [
+              "shared",
+              64.0,
+              64.0,
+              80.0
+            ]
+          }
+        },
+        "session": {
+          "1.25": {
+            "sum": 1.9996993088840977,
+            "setting": [
+              "session",
+              2.0,
+              0.5,
+              1.25
+            ]
+          },
+          "2.5": {
+            "sum": 1.7506912599408335,
+            "setting": [
+              "session",
+              1.0,
+              0.5,
+              2.5
+            ]
+          },
+          "5": {
+            "sum": 1.7058147544413007,
+            "setting": [
+              "session",
+              4.0,
+              0.5,
+              5.0
+            ]
+          },
+          "10": {
+            "sum": 1.7577683503266046,
+            "setting": [
+              "session",
+              16.0,
+              0.5,
+              10.0
+            ]
+          },
+          "20": {
+            "sum": 1.8386639569343826,
+            "setting": [
+              "session",
+              64.0,
+              0.5,
+              20.0
+            ]
+          },
+          "40": {
+            "sum": 2.0242063365166314,
+            "setting": [
+              "session",
+              64.0,
+              8.0,
+              40.0
+            ]
+          },
+          "80": {
+            "sum": 2.3094312307709597,
+            "setting": [
+              "session",
+              64.0,
+              32.0,
+              80.0
+            ]
+          }
+        }
+      },
+      "late_fusion": {
+        "shared": {
+          "1.25": {
+            "sum": 2.1623312047280714,
+            "setting": [
+              "shared",
+              2.0,
+              0.5,
+              1.25
+            ]
+          },
+          "2.5": {
+            "sum": 1.9129121613375535,
+            "setting": [
+              "shared",
+              1.0,
+              0.5,
+              2.5
+            ]
+          },
+          "5": {
+            "sum": 1.8762958211811958,
+            "setting": [
+              "shared",
+              4.0,
+              0.5,
+              5.0
+            ]
+          },
+          "10": {
+            "sum": 1.9240320023092394,
+            "setting": [
+              "shared",
+              64.0,
+              0.5,
+              10.0
+            ]
+          },
+          "20": {
+            "sum": 1.9965324027010527,
+            "setting": [
+              "shared",
+              64.0,
+              0.5,
+              20.0
+            ]
+          },
+          "40": {
+            "sum": 2.2445360927030684,
+            "setting": [
+              "shared",
+              64.0,
+              16.0,
+              40.0
+            ]
+          },
+          "80": {
+            "sum": 2.453917005832542,
+            "setting": [
+              "shared",
+              64.0,
+              64.0,
+              80.0
+            ]
+          }
+        },
+        "session": {
+          "1.25": {
+            "sum": 2.0230903219630023,
+            "setting": [
+              "session",
+              1.0,
+              0.5,
+              1.25
+            ]
+          },
+          "2.5": {
+            "sum": 1.7631146176291992,
+            "setting": [
+              "session",
+              2.0,
+              0.5,
+              2.5
+            ]
+          },
+          "5": {
+            "sum": 1.7209568774263997,
+            "setting": [
+              "session",
+              2.0,
+              0.5,
+              5.0
+            ]
+          },
+          "10": {
+            "sum": 1.7563903242482735,
+            "setting": [
+              "session",
+              32.0,
+              0.5,
+              10.0
+            ]
+          },
+          "20": {
+            "sum": 1.8487513625930523,
+            "setting": [
+              "session",
+              64.0,
+              1.0,
+              20.0
+            ]
+          },
+          "40": {
+            "sum": 2.028743153085959,
+            "setting": [
+              "session",
+              64.0,
+              8.0,
+              40.0
+            ]
+          },
+          "80": {
+            "sum": 2.285414343032052,
+            "setting": [
+              "session",
+              64.0,
+              32.0,
+              80.0
+            ]
+          }
+        }
+      }
+    },
+    "v3n96o": {
+      "rooted4d": {
+        "shared": {
+          "1.25": {
+            "sum": 1.9515496900073925,
+            "setting": [
+              "shared",
+              1.0,
+              0.5,
+              1.25
+            ]
+          },
+          "2.5": {
+            "sum": 1.7329338966153833,
+            "setting": [
+              "shared",
+              1.0,
+              0.5,
+              2.5
+            ]
+          },
+          "5": {
+            "sum": 1.7075399315143063,
+            "setting": [
+              "shared",
+              4.0,
+              0.5,
+              5.0
+            ]
+          },
+          "10": {
+            "sum": 1.754169827849156,
+            "setting": [
+              "shared",
+              32.0,
+              0.5,
+              10.0
+            ]
+          },
+          "20": {
+            "sum": 1.8479964027805478,
+            "setting": [
+              "shared",
+              64.0,
+              1.0,
+              20.0
+            ]
+          },
+          "40": {
+            "sum": 2.091838399459291,
+            "setting": [
+              "shared",
+              64.0,
+              16.0,
+              40.0
+            ]
+          },
+          "80": {
+            "sum": 2.338067821694539,
+            "setting": [
+              "shared",
+              64.0,
+              32.0,
+              80.0
+            ]
+          }
+        },
+        "session": {
+          "1.25": {
+            "sum": 1.9913517938873415,
+            "setting": [
+              "session",
+              1.0,
+              0.5,
+              1.25
+            ]
+          },
+          "2.5": {
+            "sum": 1.7442651022339581,
+            "setting": [
+              "session",
+              1.0,
+              0.5,
+              2.5
+            ]
+          },
+          "5": {
+            "sum": 1.7042751424707276,
+            "setting": [
+              "session",
+              2.0,
+              0.5,
+              5.0
+            ]
+          },
+          "10": {
+            "sum": 1.7583163809738855,
+            "setting": [
+              "session",
+              32.0,
+              0.5,
+              10.0
+            ]
+          },
+          "20": {
+            "sum": 1.8334840129077388,
+            "setting": [
+              "session",
+              64.0,
+              0.5,
+              20.0
+            ]
+          },
+          "40": {
+            "sum": 2.0227576392301843,
+            "setting": [
+              "session",
+              64.0,
+              8.0,
+              40.0
+            ]
+          },
+          "80": {
+            "sum": 2.3058143427292666,
+            "setting": [
+              "session",
+              64.0,
+              32.0,
+              80.0
+            ]
+          }
+        }
+      },
+      "late_fusion": {
+        "shared": {
+          "1.25": {
+            "sum": 2.0248991579844686,
+            "setting": [
+              "shared",
+              2.0,
+              0.5,
+              1.25
+            ]
+          },
+          "2.5": {
+            "sum": 1.8026699238064183,
+            "setting": [
+              "shared",
+              2.0,
+              0.5,
+              2.5
+            ]
+          },
+          "5": {
+            "sum": 1.7531898200154634,
+            "setting": [
+              "shared",
+              4.0,
+              0.5,
+              5.0
+            ]
+          },
+          "10": {
+            "sum": 1.8085424107094594,
+            "setting": [
+              "shared",
+              32.0,
+              0.5,
+              10.0
+            ]
+          },
+          "20": {
+            "sum": 1.9088069146184343,
+            "setting": [
+              "shared",
+              64.0,
+              1.0,
+              20.0
+            ]
+          },
+          "40": {
+            "sum": 2.1323754474098315,
+            "setting": [
+              "shared",
+              64.0,
+              8.0,
+              40.0
+            ]
+          },
+          "80": {
+            "sum": 2.3615458507502325,
+            "setting": [
+              "shared",
+              64.0,
+              64.0,
+              80.0
+            ]
+          }
+        },
+        "session": {
+          "1.25": {
+            "sum": 2.016325323209339,
+            "setting": [
+              "session",
+              1.0,
+              0.5,
+              1.25
+            ]
+          },
+          "2.5": {
+            "sum": 1.7674621882245263,
+            "setting": [
+              "session",
+              1.0,
+              0.5,
+              2.5
+            ]
+          },
+          "5": {
+            "sum": 1.7222934405804193,
+            "setting": [
+              "session",
+              2.0,
+              0.5,
+              5.0
+            ]
+          },
+          "10": {
+            "sum": 1.7595510010904947,
+            "setting": [
+              "session",
+              32.0,
+              0.5,
+              10.0
+            ]
+          },
+          "20": {
+            "sum": 1.8496999421767075,
+            "setting": [
+              "session",
+              64.0,
+              1.0,
+              20.0
+            ]
+          },
+          "40": {
+            "sum": 2.031441501507871,
+            "setting": [
+              "session",
+              64.0,
+              8.0,
+              40.0
+            ]
+          },
+          "80": {
+            "sum": 2.274742743805561,
+            "setting": [
+              "session",
+              64.0,
+              64.0,
+              80.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "no_field": {
+    "v4n96o": {
+      "rooted4d": 2.8272923955878313,
+      "late_fusion": 2.81595271991113
+    },
+    "v3n96o": {
+      "rooted4d": 2.663304062347648,
+      "late_fusion": 2.6724125273053185
+    }
+  },
+  "vertex_spacing": {
+    "v4n96o": {
+      "median_mm": 1.7173317323202995,
+      "min_mm": 0.6650587949276346,
+      "max_mm": 37.735030945588825,
+      "vertices": 289
+    },
+    "v3n96o": {
+      "median_mm": 1.7173317323202995,
+      "min_mm": 0.6650587949276346,
+      "max_mm": 37.735030945588825,
+      "vertices": 289
+    }
+  },
+  "check": {
+    "arms": {
+      "v4n96o/rooted4d": {
+        "settings_compared_with_stored": 802,
+        "max_score_difference_mm": 0.0,
+        "max_gap_any_setting_mm": 0.0,
+        "failed_fits": 0,
+        "passed": true
+      },
+      "v4n96o/late_fusion": {
+        "settings_compared_with_stored": 802,
+        "max_score_difference_mm": 0.0,
+        "max_gap_any_setting_mm": 0.0,
+        "failed_fits": 0,
+        "passed": true
+      },
+      "v3n96o/rooted4d": {
+        "settings_compared_with_stored": 802,
+        "max_score_difference_mm": 0.0,
+        "max_gap_any_setting_mm": 0.0,
+        "failed_fits": 0,
+        "passed": true
+      },
+      "v3n96o/late_fusion": {
+        "settings_compared_with_stored": 802,
+        "max_score_difference_mm": 0.0,
+        "max_gap_any_setting_mm": 0.0,
+        "failed_fits": 0,
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "any_change": false
+}

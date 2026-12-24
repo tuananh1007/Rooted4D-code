@@ -752,7 +752,7 @@ def run_arm(
         return run_gpmm_fusion(
             problem, config, alignment=alignment,
             grid=[tuple(float(v) for v in triple) for triple in options.get("grid", [(0.0, 0.0, 1.0)])],
-            iterations=int(options.get("iterations", 25)))
+            iterations=int(options.get("iterations", 25)), timing=str(options.get("timing", "start")))
     if baseline_id == "late_fusion_residual_field":
         # E119: late fusion's two fits plus E116's residual field; see late_fusion_field.py.
         from .late_fusion_field import run_late_fusion_residual_field

@@ -2,8 +2,8 @@
 
 Per-sample scores and analysis reports behind the paper's tables.
 `Codes/scripts/experiments/main_table.py` recomputes Tables 2 and 3 from them;
-their rows are in `benchmark/E100/rows/`, `E115/rows/`, `E116/rows/` and
-`E119/rows/`. Some other studies keep only their reports.
+their rows are in `benchmark/E100/rows/`, `E115/rows/`, `E116/rows/`,
+`E119/rows/` and `E126/rows/`. Some other studies keep only their reports.
 
 | Path | Contents |
 |---|---|

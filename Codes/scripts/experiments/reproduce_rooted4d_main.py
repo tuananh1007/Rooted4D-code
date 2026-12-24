@@ -47,18 +47,29 @@ def cmd_check_data() -> bool:
     """The datasets and the session subspace are the ones the reference rows were computed on."""
 
     passed = True
+    missing = False
     for key, entry in _config()["benchmarks"].items():
         root = Path(entry["benchmark"])
-        checks = {"dataset.json": (_sha256(root / "dataset.json"), entry["dataset_json_sha256"])}
+        checks = {"dataset.json": (root / "dataset.json", entry["dataset_json_sha256"])}
         for split, expected in entry["manifest_sha256"].items():
-            checks[f"manifests/{split}.jsonl"] = (_sha256(root / "manifests" / f"{split}.jsonl"), expected)
+            checks[f"manifests/{split}.jsonl"] = (root / "manifests" / f"{split}.jsonl", expected)
         if entry.get("session_subspace"):
             subspace = entry["session_subspace"]
-            checks[subspace["path"]] = (_sha256(Path(subspace["path"])), subspace["sha256"])
-        for name, (found, expected) in checks.items():
+            checks[subspace["path"]] = (Path(subspace["path"]), subspace["sha256"])
+        for name, (path, expected) in checks.items():
+            if not path.is_file():
+                passed = False
+                missing = True
+                print(f"[{key}] {name}: MISSING {path}", flush=True)
+                continue
+            found = _sha256(path)
             ok = found == expected
             passed &= ok
             print(f"[{key}] {name}: {'ok' if ok else 'MISMATCH ' + found}", flush=True)
+    if missing:
+        print("Some files were not found. The benchmarks are derived from licensed datasets and are "
+              "not distributed with the code; build them first (see REPRODUCING.md) and run this "
+              "from the workspace root.", flush=True)
     return passed
 
 
