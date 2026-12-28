@@ -131,7 +131,7 @@ def figure_template():
     views = [("(a) Oblique view", 22, -58), ("(b) From the atrial side", 88, -58)]
     boxes = [(0.0, -0.03, 0.38, 1.0), (0.38, -0.03, 0.38, 1.0)]    # the legend takes the rest of the row
     for panel, (title, elev, azim) in enumerate(views):
-        ax = fig.add_axes(boxes[panel], projection="3d")
+        ax = fig.add_axes(boxes[panel], projection="3d", computed_zorder=False)
         for name, color, alpha, lw in (("chamber", CHAMBER_C, 0.10, 0.2),
                                        ("anterior_leaflet", ANTERIOR_C, 0.30, 0.25),
                                        ("posterior_leaflet", POSTERIOR_C, 0.30, 0.25)):
@@ -349,7 +349,7 @@ def figure_landmarks():
     ax.axvline(5.0, color=CHAMBER_C, lw=0.6, ls=":", zorder=1)
     ax.text(4.6, -0.95, "Within 5\u00b0", fontsize=NOTE, color=CHAMBER_C, ha="right", va="center")
     ax.axvline(90.0, color="0.6", lw=0.6, ls=":", zorder=1)
-    ax.text(85, -0.95, "Beyond 90\u00b0", fontsize=NOTE, color="0.45", ha="right", va="center")
+    ax.text(85, -0.95, "Beyond 90\u00b0 \u2192", fontsize=NOTE, color="0.45", ha="right", va="center")
     out = {}
     for y, (run, arm, _, colour) in enumerate(arms):
         source = e70 if run == "e70" else e74
