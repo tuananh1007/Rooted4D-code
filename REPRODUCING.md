@@ -131,6 +131,20 @@ was not among that study's endpoints. `late_fusion_gap.py` in the same folder
 computed it from the study's per-sample rows on the 96-node
 realistic-session benchmark; those rows are not in this repository.
 
+Two further descriptive results were added on 28 December 2026, after the test
+results were known; neither selects a setting. Both scripts run from the
+repository root and check themselves against the stored results.
+
+- `results/benchmark/E116/session_ring_difference.json`: how far apart the
+  rings of Rooted4D's two session geometries are, for the joint fit and with
+  each residual field. The attachment gap in Tables 2 and 3 is measured inside
+  one session's geometry. `session_ring_difference.py` in the same folder needs
+  the two benchmarks.
+- `results/benchmark/E117/mitea_weight_sensitivity.json`: the MITEA
+  missing-frame study at the main configuration's prior weights.
+  `mitea_weight_sensitivity.py` in the same folder needs MITEA, the outputs of
+  E99 and E117, and the E100 result directory (`R4D_RESULTS`).
+
 - **Order.** Later studies read the fits of earlier ones from a results root
   (`R4D_RESULTS` or `R4D_E88_OUT`). Run the main chain on a benchmark before
   the studies that use its fits.

@@ -1,0 +1,155 @@
+{
+ "what": "The study keeps the weights that validation had selected on the development construction's 24-node benchmark (joint fit 2 and 1/64; late fusion 1/64 for CMR and 8 for echo). This script repeats the end-systolic study with the weights of the 96-node main configuration for both methods. Everything else is E117's: model, perturbations, start and transfer. The kept weights are fitted again as a check. Nothing is selected, and the comparison was decided on after the test results were known.",
+ "main_configuration_weights": {
+  "joint": {
+   "identity_prior_weight": 0.25,
+   "session_prior_weight": 0.5
+  },
+  "late_fusion": {
+   "cmr": {
+    "identity_prior_weight": 0.015625
+   },
+   "tee": {
+    "identity_prior_weight": 0.25
+   }
+  }
+ },
+ "splits": {
+  "val": {
+   "subjects": 20,
+   "kept/echo_ED": {
+    "n": [
+     20,
+     20
+    ],
+    "rooted4d_median_mm": 5.296763200743028,
+    "transfer_median_mm": 9.662464163833103,
+    "rooted4d_minus_transfer": {
+     "observed": -4.365700963090076,
+     "subjects": 20,
+     "lower": -6.571780348142353,
+     "upper": -1.8533764668310235
+    }
+   },
+   "kept/cmr_ED": {
+    "n": [
+     20,
+     20
+    ],
+    "rooted4d_median_mm": 5.05162593262538,
+    "transfer_median_mm": 6.527968315377687,
+    "rooted4d_minus_transfer": {
+     "observed": -1.476342382752307,
+     "subjects": 20,
+     "lower": -2.024180196811613,
+     "upper": -0.0169122773811905
+    }
+   },
+   "main_configuration/echo_ED": {
+    "n": [
+     20,
+     20
+    ],
+    "rooted4d_median_mm": 5.678653694805453,
+    "transfer_median_mm": 9.017772642758894,
+    "rooted4d_minus_transfer": {
+     "observed": -3.339118947953441,
+     "subjects": 20,
+     "lower": -6.247017836190832,
+     "upper": -1.7370245693559783
+    }
+   },
+   "main_configuration/cmr_ED": {
+    "n": [
+     20,
+     20
+    ],
+    "rooted4d_median_mm": 4.9420237069480315,
+    "transfer_median_mm": 6.550023611797294,
+    "rooted4d_minus_transfer": {
+     "observed": -1.6079999048492626,
+     "subjects": 20,
+     "lower": -2.1777799111761444,
+     "upper": 0.7772025447957116
+    }
+   }
+  },
+  "test": {
+   "subjects": 20,
+   "kept/echo_ED": {
+    "n": [
+     20,
+     20
+    ],
+    "rooted4d_median_mm": 6.01882869221491,
+    "transfer_median_mm": 8.730503835688467,
+    "rooted4d_minus_transfer": {
+     "observed": -2.711675143473556,
+     "subjects": 20,
+     "lower": -6.319666955864322,
+     "upper": -0.5366466637397735
+    }
+   },
+   "kept/cmr_ED": {
+    "n": [
+     20,
+     20
+    ],
+    "rooted4d_median_mm": 5.091609766814997,
+    "transfer_median_mm": 6.068188819033244,
+    "rooted4d_minus_transfer": {
+     "observed": -0.9765790522182467,
+     "subjects": 20,
+     "lower": -2.5774777199745342,
+     "upper": 0.7059169248175374
+    }
+   },
+   "main_configuration/echo_ED": {
+    "n": [
+     20,
+     20
+    ],
+    "rooted4d_median_mm": 5.248466511695802,
+    "transfer_median_mm": 9.031236174414651,
+    "rooted4d_minus_transfer": {
+     "observed": -3.7827696627188496,
+     "subjects": 20,
+     "lower": -6.183685691985293,
+     "upper": -1.9070335391087028
+    }
+   },
+   "main_configuration/cmr_ED": {
+    "n": [
+     20,
+     20
+    ],
+    "rooted4d_median_mm": 5.264982845553561,
+    "transfer_median_mm": 6.076377535922569,
+    "rooted4d_minus_transfer": {
+     "observed": -0.8113946903690081,
+     "subjects": 20,
+     "lower": -2.6985961102904756,
+     "upper": 0.8587351493945183
+    }
+   }
+  }
+ },
+ "kept_weights": {
+  "joint": [
+   2.0,
+   0.015625
+  ],
+  "late_fusion": {
+   "cmr": {
+    "identity_prior_weight": 0.015625
+   },
+   "tee": {
+    "identity_prior_weight": 8.0
+   }
+  }
+ },
+ "kept_weights_drift_from_stored_mm": {
+  "echo_ED": 0.0,
+  "cmr_ED": 0.0
+ }
+}

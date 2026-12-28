@@ -32,3 +32,9 @@ in this repository.
 The commits named in provenance files belong to the authors' development
 repository. This repository holds snapshots of it, and each snapshot's commit
 message names the development commit it was made from.
+
+Two descriptive results of 28 December 2026 sit beside their studies, each with
+the script that computed it: `benchmark/E116/session_ring_difference.json` (the
+ring difference between Rooted4D's two session geometries) and
+`benchmark/E117/mitea_weight_sensitivity.json` (the MITEA study at the main
+configuration's weights).

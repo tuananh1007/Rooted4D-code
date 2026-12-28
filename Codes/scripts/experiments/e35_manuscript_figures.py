@@ -347,9 +347,9 @@ def figure_landmarks():
     fig, ax = plt.subplots(figsize=(COLUMN_WIDTH, 2.8), layout="constrained")
     ax.axvspan(0.025, 5.0, color="#eef3f8", lw=0, zorder=0)
     ax.axvline(5.0, color=CHAMBER_C, lw=0.6, ls=":", zorder=1)
-    ax.text(4.6, -0.95, "Within 5\u00b0", fontsize=NOTE, color=CHAMBER_C, ha="right", va="center")
+    ax.text(4.2, -0.95, "Within 5\u00b0", fontsize=NOTE, color=CHAMBER_C, ha="right", va="center")
     ax.axvline(90.0, color="0.6", lw=0.6, ls=":", zorder=1)
-    ax.text(85, -0.95, "Beyond 90\u00b0 \u2192", fontsize=NOTE, color="0.45", ha="right", va="center")
+    ax.text(80, -0.95, "Over 90\u00b0 \u2192", fontsize=NOTE, color="0.45", ha="right", va="center")
     out = {}
     for y, (run, arm, _, colour) in enumerate(arms):
         source = e70 if run == "e70" else e74
