@@ -38,3 +38,10 @@ the script that computed it: `benchmark/E116/session_ring_difference.json` (the
 ring difference between Rooted4D's two session geometries) and
 `benchmark/E117/mitea_weight_sensitivity.json` (the MITEA study at the main
 configuration's weights).
+
+The post hoc results that followed an external review the same day are in
+`benchmark/E127/` (the residual field on the global-basis joint fit, the direct
+test of the two shape spaces' joint-fitting costs, and the conditioning of the
+two bases), `benchmark/E128/` (composites with nonplanar annuli, with per-sample
+test rows) and `benchmark/E117/displacement_transfer.json` (the MITEA study's
+baseline without a shape model).

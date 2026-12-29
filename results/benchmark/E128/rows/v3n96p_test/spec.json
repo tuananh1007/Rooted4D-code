@@ -1,0 +1,94 @@
+{
+  "experiment": "E128",
+  "protocol": "Docs/E128_NONPLANAR_ANNULUS_PROTOCOL_2026-12-28.md",
+  "key": "v3n96p",
+  "round": "test",
+  "benchmark": "data/derived/e128-v3n96p",
+  "split": "test",
+  "start": "input_derived",
+  "models": {
+    "G": {
+      "builder": "global",
+      "n_modes": 48
+    },
+    "S": {
+      "builder": "structured",
+      "coordinates": "covariance",
+      "interface_dim": 12,
+      "interior_dim": 12
+    }
+  },
+  "base_config": {
+    "covariance_aware_identity_prior": true,
+    "fourier_order": 3,
+    "identity_prior_scale_floor": 0.005,
+    "max_iterations": 40,
+    "session_includes_offset": false,
+    "session_order": 1
+  },
+  "variants": [
+    {
+      "name": "G/joint",
+      "arm": "rooted4d_full",
+      "model": "G",
+      "overrides": {
+        "identity_prior_weight": 0.015625,
+        "session_prior_weight": 12.0
+      }
+    },
+    {
+      "name": "G/independent",
+      "arm": "late_fusion",
+      "model": "G",
+      "options": {
+        "modality_overrides": {
+          "cmr": {
+            "identity_prior_weight": 0.015625
+          },
+          "tee": {
+            "identity_prior_weight": 0.5
+          }
+        }
+      }
+    },
+    {
+      "name": "S/joint",
+      "arm": "rooted4d_full",
+      "model": "S",
+      "overrides": {
+        "identity_prior_weight": 0.25,
+        "session_prior_weight": 12.0
+      }
+    },
+    {
+      "name": "S/independent",
+      "arm": "late_fusion",
+      "model": "S",
+      "options": {
+        "modality_overrides": {
+          "cmr": {
+            "identity_prior_weight": 0.015625
+          },
+          "tee": {
+            "identity_prior_weight": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "S/late_fusion_trajectory",
+      "arm": "late_fusion_trajectory",
+      "model": "S",
+      "options": {
+        "modality_overrides": {
+          "cmr": {
+            "identity_prior_weight": 0.015625
+          },
+          "tee": {
+            "identity_prior_weight": 1.0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1151 @@
+{
+  "experiment": "E127",
+  "protocol": "Docs/E127_GLOBAL_BASIS_FIELD_PROTOCOL_2026-12-28.md",
+  "split": "test",
+  "selection": {
+    "v4n96o": {
+      "R4D+GP": [
+        "shared",
+        4.0,
+        0.5,
+        5.0
+      ],
+      "R4D+GP-session": [
+        "session",
+        2.0,
+        0.5,
+        5.0
+      ]
+    },
+    "v3n96o": {
+      "R4D+GP": [
+        "shared",
+        8.0,
+        0.5,
+        5.0
+      ],
+      "R4D+GP-session": [
+        "session",
+        4.0,
+        0.5,
+        5.0
+      ]
+    }
+  },
+  "statistic": "E62, 20000 identity resamples, seed 20260910",
+  "benchmarks": {
+    "v4n96o": {
+      "medians": {
+        "G+shared": {
+          "heldout_cmr_mm": 0.7488234187271823,
+          "heldout_tee_mm": 1.191439898723186,
+          "attachment_residual_mm": 0.0,
+          "phase_map_cycles": 0.008978795144991822,
+          "rotation_deg": 2.1479464172185065,
+          "translation_mm": 3.8141535058763427,
+          "failures": 0,
+          "samples": 60
+        },
+        "G+session": {
+          "heldout_cmr_mm": 0.6411109786609417,
+          "heldout_tee_mm": 1.1029759207597332,
+          "attachment_residual_mm": 0.0,
+          "phase_map_cycles": 0.008978795144991822,
+          "rotation_deg": 2.1479464172185065,
+          "translation_mm": 3.8141535058763427,
+          "failures": 0,
+          "samples": 60
+        },
+        "S+shared": {
+          "heldout_cmr_mm": 0.7253139662932231,
+          "heldout_tee_mm": 1.0886087667770996,
+          "attachment_residual_mm": 0.0,
+          "phase_map_cycles": 0.007817129042038212,
+          "rotation_deg": 1.772961650929131,
+          "translation_mm": 3.344937625970763,
+          "failures": 0,
+          "samples": 60
+        },
+        "S+session": {
+          "heldout_cmr_mm": 0.629996350011288,
+          "heldout_tee_mm": 1.0502866686017556,
+          "attachment_residual_mm": 0.0,
+          "phase_map_cycles": 0.007817129042038212,
+          "rotation_deg": 1.772961650929131,
+          "translation_mm": 3.344937625970763,
+          "failures": 0,
+          "samples": 60
+        },
+        "G": {
+          "heldout_cmr_mm": 1.3371260388938637,
+          "heldout_tee_mm": 1.8549353364738916,
+          "attachment_residual_mm": 0.0,
+          "phase_map_cycles": 0.008978795144991822,
+          "rotation_deg": 2.1479464172185065,
+          "translation_mm": 3.8141535058763427,
+          "failures": 0,
+          "samples": 60
+        },
+        "S": {
+          "heldout_cmr_mm": 1.1134094627656737,
+          "heldout_tee_mm": 1.6569370869927695,
+          "attachment_residual_mm": 0.0,
+          "phase_map_cycles": 0.007817129042038212,
+          "rotation_deg": 1.772961650929131,
+          "translation_mm": 3.344937625970763,
+          "failures": 0,
+          "samples": 60
+        }
+      },
+      "paired": {
+        "S - G": {
+          "sum": {
+            "observed": -0.4124128356489658,
+            "lower": -0.5717152531601459,
+            "upper": -0.2664980280818232
+          },
+          "cmr": {
+            "observed": -0.24256844211997364,
+            "lower": -0.3237392612273642,
+            "upper": -0.17075708955137125
+          },
+          "tee": {
+            "observed": -0.16984439352899217,
+            "lower": -0.29480011207321355,
+            "upper": -0.062435768842442174
+          },
+          "descriptive": {
+            "identities": 30,
+            "cmr_better_worse": [
+              30,
+              0
+            ],
+            "tee_better_worse": [
+              25,
+              5
+            ],
+            "tee_p90": [
+              2.2208423795829773,
+              2.3046840590616995
+            ],
+            "cmr_p90": [
+              1.333512653178026,
+              1.6607634789162078
+            ],
+            "tee_max": [
+              2.4076757296487807,
+              2.7039671311064035
+            ],
+            "failures": [
+              0,
+              0
+            ],
+            "rotation_deg_medians": [
+              2.1185683124105084,
+              2.1129241679388455
+            ],
+            "translation_mm_medians": [
+              3.623029540961566,
+              3.8448531872301586
+            ],
+            "phase_map_cycles_medians": [
+              0.007687290255497303,
+              0.00893567375971132
+            ],
+            "attachment_residual_mm_medians": [
+              0.0,
+              0.0
+            ],
+            "seconds_medians": [
+              21.741500000000002,
+              23.816
+            ]
+          },
+          "phase_map_cycles": {
+            "observed": -0.0012483835042140165,
+            "lower": -0.0020288947424137727,
+            "upper": 0.00023960946782565495
+          },
+          "rotation_deg": {
+            "observed": 0.0056441444716628375,
+            "lower": -0.39264169335674204,
+            "upper": 0.17056224028851874
+          },
+          "translation_mm": {
+            "observed": -0.22182364626859252,
+            "lower": -0.707235954261292,
+            "upper": 0.3195507054824356
+          }
+        },
+        "S+shared - G+shared": {
+          "sum": {
+            "observed": -0.11786696997758006,
+            "lower": -0.17799971380023794,
+            "upper": -0.06988714460716268
+          },
+          "cmr": {
+            "observed": -0.04234862264099426,
+            "lower": -0.05756897189409971,
+            "upper": -0.014052085255589097
+          },
+          "tee": {
+            "observed": -0.07551834733658591,
+            "lower": -0.1367784608299759,
+            "upper": -0.0432043580876284
+          },
+          "descriptive": {
+            "identities": 30,
+            "cmr_better_worse": [
+              29,
+              1
+            ],
+            "tee_better_worse": [
+              27,
+              3
+            ],
+            "tee_p90": [
+              1.3188856404841118,
+              1.3770587969902623
+            ],
+            "cmr_p90": [
+              0.8417112274390874,
+              0.8638514405719232
+            ],
+            "tee_max": [
+              1.3774582156236015,
+              1.6698971440577184
+            ],
+            "failures": [
+              0,
+              0
+            ],
+            "rotation_deg_medians": [
+              2.1185683124105084,
+              2.1129241679388455
+            ],
+            "translation_mm_medians": [
+              3.623029540961566,
+              3.8448531872301586
+            ],
+            "phase_map_cycles_medians": [
+              0.007687290255497303,
+              0.00893567375971132
+            ],
+            "attachment_residual_mm_medians": [
+              0.0,
+              0.0
+            ],
+            "seconds_medians": [
+              22.100250000000003,
+              27.018749999999997
+            ]
+          },
+          "phase_map_cycles": {
+            "observed": -0.0012483835042140165,
+            "lower": -0.0020288947424137727,
+            "upper": 0.00023960946782565495
+          },
+          "rotation_deg": {
+            "observed": 0.0056441444716628375,
+            "lower": -0.39264169335674204,
+            "upper": 0.17056224028851874
+          },
+          "translation_mm": {
+            "observed": -0.22182364626859252,
+            "lower": -0.707235954261292,
+            "upper": 0.3195507054824356
+          }
+        },
+        "S+session - G+session": {
+          "sum": {
+            "observed": -0.04740327349503426,
+            "lower": -0.10571925601193484,
+            "upper": -0.0034823376463857247
+          },
+          "cmr": {
+            "observed": -0.010803768169177719,
+            "lower": -0.012841883363172824,
+            "upper": -0.007806358119336139
+          },
+          "tee": {
+            "observed": -0.03659950532585654,
+            "lower": -0.0942747936903392,
+            "upper": 0.00641915010157601
+          },
+          "descriptive": {
+            "identities": 30,
+            "cmr_better_worse": [
+              30,
+              0
+            ],
+            "tee_better_worse": [
+              20,
+              10
+            ],
+            "tee_p90": [
+              1.2317499132211642,
+              1.2734827921856877
+            ],
+            "cmr_p90": [
+              0.6469586566120797,
+              0.6564164574651192
+            ],
+            "tee_max": [
+              1.2790961810699455,
+              1.717638001327398
+            ],
+            "failures": [
+              0,
+              0
+            ],
+            "rotation_deg_medians": [
+              2.1185683124105084,
+              2.1129241679388455
+            ],
+            "translation_mm_medians": [
+              3.623029540961566,
+              3.8448531872301586
+            ],
+            "phase_map_cycles_medians": [
+              0.007687290255497303,
+              0.00893567375971132
+            ],
+            "attachment_residual_mm_medians": [
+              0.0,
+              0.0
+            ],
+            "seconds_medians": [
+              22.100250000000003,
+              27.018749999999997
+            ]
+          },
+          "phase_map_cycles": {
+            "observed": -0.0012483835042140165,
+            "lower": -0.0020288947424137727,
+            "upper": 0.00023960946782565495
+          },
+          "rotation_deg": {
+            "observed": 0.0056441444716628375,
+            "lower": -0.39264169335674204,
+            "upper": 0.17056224028851874
+          },
+          "translation_mm": {
+            "observed": -0.22182364626859252,
+            "lower": -0.707235954261292,
+            "upper": 0.3195507054824356
+          }
+        },
+        "G+shared - G": {
+          "sum": {
+            "observed": -1.2095571418373636,
+            "lower": -1.3279477013483363,
+            "upper": -1.079504207253927
+          },
+          "cmr": {
+            "observed": -0.5702770836461306,
+            "lower": -0.6460948244746798,
+            "upper": -0.5060941923034721
+          },
+          "tee": {
+            "observed": -0.6392800581912332,
+            "lower": -0.7266842954877935,
+            "upper": -0.5292857868106593
+          },
+          "descriptive": {
+            "identities": 30,
+            "cmr_better_worse": [
+              30,
+              0
+            ],
+            "tee_better_worse": [
+              30,
+              0
+            ],
+            "tee_p90": [
+              1.3770587969902623,
+              2.3046840590616995
+            ],
+            "cmr_p90": [
+              0.8638514405719232,
+              1.6607634789162078
+            ],
+            "tee_max": [
+              1.6698971440577184,
+              2.7039671311064035
+            ],
+            "failures": [
+              0,
+              0
+            ],
+            "rotation_deg_medians": [
+              2.1129241679388455,
+              2.1129241679388455
+            ],
+            "translation_mm_medians": [
+              3.8448531872301586,
+              3.8448531872301586
+            ],
+            "phase_map_cycles_medians": [
+              0.00893567375971132,
+              0.00893567375971132
+            ],
+            "attachment_residual_mm_medians": [
+              0.0,
+              0.0
+            ],
+            "seconds_medians": [
+              27.018749999999997,
+              23.816
+            ]
+          },
+          "phase_map_cycles": {
+            "observed": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "rotation_deg": {
+            "observed": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "translation_mm": {
+            "observed": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          }
+        },
+        "G+session - G": {
+          "sum": {
+            "observed": -1.46281762333247,
+            "lower": -1.5915720042740404,
+            "upper": -1.3167378999921568
+          },
+          "cmr": {
+            "observed": -0.6977981467026801,
+            "lower": -0.7887578826996875,
+            "upper": -0.6165273866269356
+          },
+          "tee": {
+            "observed": -0.76501947662979,
+            "lower": -0.8438383188231633,
+            "upper": -0.6545630041538963
+          },
+          "descriptive": {
+            "identities": 30,
+            "cmr_better_worse": [
+              30,
+              0
+            ],
+            "tee_better_worse": [
+              30,
+              0
+            ],
+            "tee_p90": [
+              1.2734827921856877,
+              2.3046840590616995
+            ],
+            "cmr_p90": [
+              0.6564164574651192,
+              1.6607634789162078
+            ],
+            "tee_max": [
+              1.717638001327398,
+              2.7039671311064035
+            ],
+            "failures": [
+              0,
+              0
+            ],
+            "rotation_deg_medians": [
+              2.1129241679388455,
+              2.1129241679388455
+            ],
+            "translation_mm_medians": [
+              3.8448531872301586,
+              3.8448531872301586
+            ],
+            "phase_map_cycles_medians": [
+              0.00893567375971132,
+              0.00893567375971132
+            ],
+            "attachment_residual_mm_medians": [
+              0.0,
+              0.0
+            ],
+            "seconds_medians": [
+              27.018749999999997,
+              23.816
+            ]
+          },
+          "phase_map_cycles": {
+            "observed": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "rotation_deg": {
+            "observed": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "translation_mm": {
+            "observed": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          }
+        },
+        "S+shared - G+session": {
+          "sum": {
+            "observed": 0.1353935115175262,
+            "lower": 0.05638768645617317,
+            "upper": 0.21331690343923188
+          },
+          "cmr": {
+            "observed": 0.08517244041555527,
+            "lower": 0.06755278720909952,
+            "upper": 0.13137760962703082
+          },
+          "tee": {
+            "observed": 0.05022107110197083,
+            "lower": -0.028751246322900492,
+            "upper": 0.09253431992079708
+          },
+          "descriptive": {
+            "identities": 30,
+            "cmr_better_worse": [
+              0,
+              30
+            ],
+            "tee_better_worse": [
+              14,
+              16
+            ],
+            "tee_p90": [
+              1.3188856404841118,
+              1.2734827921856877
+            ],
+            "cmr_p90": [
+              0.8417112274390874,
+              0.6564164574651192
+            ],
+            "tee_max": [
+              1.3774582156236015,
+              1.717638001327398
+            ],
+            "failures": [
+              0,
+              0
+            ],
+            "rotation_deg_medians": [
+              2.1185683124105084,
+              2.1129241679388455
+            ],
+            "translation_mm_medians": [
+              3.623029540961566,
+              3.8448531872301586
+            ],
+            "phase_map_cycles_medians": [
+              0.007687290255497303,
+              0.00893567375971132
+            ],
+            "attachment_residual_mm_medians": [
+              0.0,
+              0.0
+            ],
+            "seconds_medians": [
+              22.100250000000003,
+              27.018749999999997
+            ]
+          },
+          "phase_map_cycles": {
+            "observed": -0.0012483835042140165,
+            "lower": -0.0020288947424137727,
+            "upper": 0.00023960946782565495
+          },
+          "rotation_deg": {
+            "observed": 0.0056441444716628375,
+            "lower": -0.39264169335674204,
+            "upper": 0.17056224028851874
+          },
+          "translation_mm": {
+            "observed": -0.22182364626859252,
+            "lower": -0.707235954261292,
+            "upper": 0.3195507054824356
+          }
+        }
+      }
+    },
+    "v3n96o": {
+      "medians": {
+        "G+shared": {
+          "heldout_cmr_mm": 0.6564613746458494,
+          "heldout_tee_mm": 1.0836584345243345,
+          "attachment_residual_mm": 0.0,
+          "phase_map_cycles": 0.007309609197228034,
+          "rotation_deg": 0.5295912861443743,
+          "translation_mm": 1.1892126354090604,
+          "failures": 0,
+          "samples": 60
+        },
+        "G+session": {
+          "heldout_cmr_mm": 0.6371439652698911,
+          "heldout_tee_mm": 1.1190066516347859,
+          "attachment_residual_mm": 0.0,
+          "phase_map_cycles": 0.007309609197228034,
+          "rotation_deg": 0.5295912861443743,
+          "translation_mm": 1.1892126354090604,
+          "failures": 0,
+          "samples": 60
+        },
+        "S+shared": {
+          "heldout_cmr_mm": 0.6436459529766548,
+          "heldout_tee_mm": 0.9995846132401642,
+          "attachment_residual_mm": 0.0,
+          "phase_map_cycles": 0.007454208144732355,
+          "rotation_deg": 0.3978417885892367,
+          "translation_mm": 0.9539019625399063,
+          "failures": 0,
+          "samples": 60
+        },
+        "S+session": {
+          "heldout_cmr_mm": 0.6328106029351779,
+          "heldout_tee_mm": 1.0435971833700144,
+          "attachment_residual_mm": 0.0,
+          "phase_map_cycles": 0.007454208144732355,
+          "rotation_deg": 0.3978417885892367,
+          "translation_mm": 0.9539019625399063,
+          "failures": 0,
+          "samples": 60
+        },
+        "G": {
+          "heldout_cmr_mm": 1.1211059687442182,
+          "heldout_tee_mm": 1.8292424186627727,
+          "attachment_residual_mm": 0.0,
+          "phase_map_cycles": 0.007309609197228034,
+          "rotation_deg": 0.5295912861443743,
+          "translation_mm": 1.1892126354090604,
+          "failures": 0,
+          "samples": 60
+        },
+        "S": {
+          "heldout_cmr_mm": 0.8914507389825932,
+          "heldout_tee_mm": 1.6178757766795089,
+          "attachment_residual_mm": 0.0,
+          "phase_map_cycles": 0.007454208144732355,
+          "rotation_deg": 0.3978417885892367,
+          "translation_mm": 0.9539019625399063,
+          "failures": 0,
+          "samples": 60
+        }
+      },
+      "paired": {
+        "S - G": {
+          "sum": {
+            "observed": -0.4067120186865365,
+            "lower": -0.6087552874246548,
+            "upper": -0.25485661444625
+          },
+          "cmr": {
+            "observed": -0.20900530316641053,
+            "lower": -0.3069940158993353,
+            "upper": -0.15089034431465453
+          },
+          "tee": {
+            "observed": -0.1977067155201262,
+            "lower": -0.3430530943262524,
+            "upper": -0.0739114663500684
+          },
+          "descriptive": {
+            "identities": 30,
+            "cmr_better_worse": [
+              30,
+              0
+            ],
+            "tee_better_worse": [
+              25,
+              5
+            ],
+            "tee_p90": [
+              2.1973728364862075,
+              2.2966597947831207
+            ],
+            "cmr_p90": [
+              1.0079258564578095,
+              1.3621748497702315
+            ],
+            "tee_max": [
+              2.4124762271879785,
+              2.709816291044267
+            ],
+            "failures": [
+              0,
+              0
+            ],
+            "rotation_deg_medians": [
+              0.4078910567780662,
+              0.6047718850984012
+            ],
+            "translation_mm_medians": [
+              0.9684597847694456,
+              1.1571632258316944
+            ],
+            "phase_map_cycles_medians": [
+              0.007400729879009693,
+              0.007423139014046606
+            ],
+            "attachment_residual_mm_medians": [
+              0.0,
+              0.0
+            ],
+            "seconds_medians": [
+              22.445,
+              23.20525
+            ]
+          },
+          "phase_map_cycles": {
+            "observed": -2.240913503691322e-05,
+            "lower": -0.0004818617032492506,
+            "upper": 0.0005741251904166466
+          },
+          "rotation_deg": {
+            "observed": -0.196880828320335,
+            "lower": -0.3341014416227326,
+            "upper": 0.0028943980168031347
+          },
+          "translation_mm": {
+            "observed": -0.1887034410622488,
+            "lower": -0.3742338864894982,
+            "upper": -0.0818043929724579
+          }
+        },
+        "S+shared - G+shared": {
+          "sum": {
+            "observed": -0.09285006179109723,
+            "lower": -0.18896863399030772,
+            "upper": -0.04947362623167536
+          },
+          "cmr": {
+            "observed": -0.012949364837853139,
+            "lower": -0.021983704776013968,
+            "upper": -0.005677200022390583
+          },
+          "tee": {
+            "observed": -0.07990069695324409,
+            "lower": -0.17424987956028892,
+            "upper": -0.039124503914662156
+          },
+          "descriptive": {
+            "identities": 30,
+            "cmr_better_worse": [
+              27,
+              3
+            ],
+            "tee_better_worse": [
+              28,
+              2
+            ],
+            "tee_p90": [
+              1.2058154986097498,
+              1.3067122746809336
+            ],
+            "cmr_p90": [
+              0.6741655992620973,
+              0.6886092427747315
+            ],
+            "tee_max": [
+              1.249601776343914,
+              1.6306169792267062
+            ],
+            "failures": [
+              0,
+              0
+            ],
+            "rotation_deg_medians": [
+              0.4078910567780662,
+              0.6047718850984012
+            ],
+            "translation_mm_medians": [
+              0.9684597847694456,
+              1.1571632258316944
+            ],
+            "phase_map_cycles_medians": [
+              0.007400729879009693,
+              0.007423139014046606
+            ],
+            "attachment_residual_mm_medians": [
+              0.0,
+              0.0
+            ],
+            "seconds_medians": [
+              21.166,
+              26.497999999999998
+            ]
+          },
+          "phase_map_cycles": {
+            "observed": -2.240913503691322e-05,
+            "lower": -0.0004818617032492506,
+            "upper": 0.0005741251904166466
+          },
+          "rotation_deg": {
+            "observed": -0.196880828320335,
+            "lower": -0.3341014416227326,
+            "upper": 0.0028943980168031347
+          },
+          "translation_mm": {
+            "observed": -0.1887034410622488,
+            "lower": -0.3742338864894982,
+            "upper": -0.0818043929724579
+          }
+        },
+        "S+session - G+session": {
+          "sum": {
+            "observed": -0.09920583107432668,
+            "lower": -0.12548203341065092,
+            "upper": -0.03849912851244656
+          },
+          "cmr": {
+            "observed": -0.005848555665719513,
+            "lower": -0.007953213402730142,
+            "upper": -0.0012072953952204646
+          },
+          "tee": {
+            "observed": -0.09335727540860717,
+            "lower": -0.11955561920826407,
+            "upper": -0.033526299764071066
+          },
+          "descriptive": {
+            "identities": 30,
+            "cmr_better_worse": [
+              28,
+              2
+            ],
+            "tee_better_worse": [
+              28,
+              2
+            ],
+            "tee_p90": [
+              1.239974086629208,
+              1.2863374174177824
+            ],
+            "cmr_p90": [
+              0.6486196443197855,
+              0.6509975873504389
+            ],
+            "tee_max": [
+              1.2942652757287103,
+              1.700031473740787
+            ],
+            "failures": [
+              0,
+              0
+            ],
+            "rotation_deg_medians": [
+              0.4078910567780662,
+              0.6047718850984012
+            ],
+            "translation_mm_medians": [
+              0.9684597847694456,
+              1.1571632258316944
+            ],
+            "phase_map_cycles_medians": [
+              0.007400729879009693,
+              0.007423139014046606
+            ],
+            "attachment_residual_mm_medians": [
+              0.0,
+              0.0
+            ],
+            "seconds_medians": [
+              21.166,
+              26.497999999999998
+            ]
+          },
+          "phase_map_cycles": {
+            "observed": -2.240913503691322e-05,
+            "lower": -0.0004818617032492506,
+            "upper": 0.0005741251904166466
+          },
+          "rotation_deg": {
+            "observed": -0.196880828320335,
+            "lower": -0.3341014416227326,
+            "upper": 0.0028943980168031347
+          },
+          "translation_mm": {
+            "observed": -0.1887034410622488,
+            "lower": -0.3742338864894982,
+            "upper": -0.0818043929724579
+          }
+        },
+        "G+shared - G": {
+          "sum": {
+            "observed": -1.238793852873781,
+            "lower": -1.3420356682663694,
+            "upper": -1.0792516848967137
+          },
+          "cmr": {
+            "observed": -0.4572243691067732,
+            "lower": -0.5324864398545444,
+            "upper": -0.4022864995197528
+          },
+          "tee": {
+            "observed": -0.781569483767008,
+            "lower": -0.8363331887110808,
+            "upper": -0.6467286984986371
+          },
+          "descriptive": {
+            "identities": 30,
+            "cmr_better_worse": [
+              30,
+              0
+            ],
+            "tee_better_worse": [
+              30,
+              0
+            ],
+            "tee_p90": [
+              1.3067122746809336,
+              2.2966597947831207
+            ],
+            "cmr_p90": [
+              0.6886092427747315,
+              1.3621748497702315
+            ],
+            "tee_max": [
+              1.6306169792267062,
+              2.709816291044267
+            ],
+            "failures": [
+              0,
+              0
+            ],
+            "rotation_deg_medians": [
+              0.6047718850984012,
+              0.6047718850984012
+            ],
+            "translation_mm_medians": [
+              1.1571632258316944,
+              1.1571632258316944
+            ],
+            "phase_map_cycles_medians": [
+              0.007423139014046606,
+              0.007423139014046606
+            ],
+            "attachment_residual_mm_medians": [
+              0.0,
+              0.0
+            ],
+            "seconds_medians": [
+              26.497999999999998,
+              23.20525
+            ]
+          },
+          "phase_map_cycles": {
+            "observed": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "rotation_deg": {
+            "observed": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "translation_mm": {
+            "observed": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          }
+        },
+        "G+session - G": {
+          "sum": {
+            "observed": -1.210308907806811,
+            "lower": -1.3244953514018132,
+            "upper": -1.065234892146201
+          },
+          "cmr": {
+            "observed": -0.4738028708900526,
+            "lower": -0.5526702806899215,
+            "upper": -0.41999801115555313
+          },
+          "tee": {
+            "observed": -0.7365060369167586,
+            "lower": -0.8003278606413353,
+            "upper": -0.6074848846648511
+          },
+          "descriptive": {
+            "identities": 30,
+            "cmr_better_worse": [
+              30,
+              0
+            ],
+            "tee_better_worse": [
+              30,
+              0
+            ],
+            "tee_p90": [
+              1.2863374174177824,
+              2.2966597947831207
+            ],
+            "cmr_p90": [
+              0.6509975873504389,
+              1.3621748497702315
+            ],
+            "tee_max": [
+              1.700031473740787,
+              2.709816291044267
+            ],
+            "failures": [
+              0,
+              0
+            ],
+            "rotation_deg_medians": [
+              0.6047718850984012,
+              0.6047718850984012
+            ],
+            "translation_mm_medians": [
+              1.1571632258316944,
+              1.1571632258316944
+            ],
+            "phase_map_cycles_medians": [
+              0.007423139014046606,
+              0.007423139014046606
+            ],
+            "attachment_residual_mm_medians": [
+              0.0,
+              0.0
+            ],
+            "seconds_medians": [
+              26.497999999999998,
+              23.20525
+            ]
+          },
+          "phase_map_cycles": {
+            "observed": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "rotation_deg": {
+            "observed": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "translation_mm": {
+            "observed": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          }
+        },
+        "S+shared - G+session": {
+          "sum": {
+            "observed": -0.1213350068580672,
+            "lower": -0.1440267036069303,
+            "upper": -0.061982130445498024
+          },
+          "cmr": {
+            "observed": 0.0036291369454262146,
+            "lower": -0.001906532634757263,
+            "upper": 0.012828945518551071
+          },
+          "tee": {
+            "observed": -0.12496414380349341,
+            "lower": -0.14813193472595754,
+            "upper": -0.06998459281120863
+          },
+          "descriptive": {
+            "identities": 30,
+            "cmr_better_worse": [
+              5,
+              25
+            ],
+            "tee_better_worse": [
+              30,
+              0
+            ],
+            "tee_p90": [
+              1.2058154986097498,
+              1.2863374174177824
+            ],
+            "cmr_p90": [
+              0.6741655992620973,
+              0.6509975873504389
+            ],
+            "tee_max": [
+              1.249601776343914,
+              1.700031473740787
+            ],
+            "failures": [
+              0,
+              0
+            ],
+            "rotation_deg_medians": [
+              0.4078910567780662,
+              0.6047718850984012
+            ],
+            "translation_mm_medians": [
+              0.9684597847694456,
+              1.1571632258316944
+            ],
+            "phase_map_cycles_medians": [
+              0.007400729879009693,
+              0.007423139014046606
+            ],
+            "attachment_residual_mm_medians": [
+              0.0,
+              0.0
+            ],
+            "seconds_medians": [
+              21.166,
+              26.497999999999998
+            ]
+          },
+          "phase_map_cycles": {
+            "observed": -2.240913503691322e-05,
+            "lower": -0.0004818617032492506,
+            "upper": 0.0005741251904166466
+          },
+          "rotation_deg": {
+            "observed": -0.196880828320335,
+            "lower": -0.3341014416227326,
+            "upper": 0.0028943980168031347
+          },
+          "translation_mm": {
+            "observed": -0.1887034410622488,
+            "lower": -0.3742338864894982,
+            "upper": -0.0818043929724579
+          }
+        }
+      }
+    }
+  },
+  "check": {
+    "arms": {
+      "v4n96o": {
+        "reference_name": "G/joint",
+        "samples_compared": 60,
+        "not_comparable": 0,
+        "max_abs_difference_mm": 0.0,
+        "max_pose_timing_difference": 0.0,
+        "max_gap_any_setting_mm": 0.0,
+        "passed": true
+      },
+      "v3n96o": {
+        "reference_name": "G/joint",
+        "samples_compared": 60,
+        "not_comparable": 0,
+        "max_abs_difference_mm": 0.0,
+        "max_pose_timing_difference": 0.0,
+        "max_gap_any_setting_mm": 0.0,
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "expectations": {
+    "P1_field_lowers_global_sum": {
+      "v4n96o": true,
+      "v3n96o": true
+    },
+    "P2_advantage_less_than_half": {
+      "v4n96o": true,
+      "v3n96o": true
+    }
+  }
+}

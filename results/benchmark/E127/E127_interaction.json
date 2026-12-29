@@ -1,0 +1,151 @@
+{
+  "experiment": "E127",
+  "protocol": "Docs/E127_GLOBAL_BASIS_FIELD_PROTOCOL_2026-12-28.md",
+  "statistic": "difference of paired differences in the sum of medians, 20000 identity resamples, seed 20260910, unadjusted",
+  "benchmarks": {
+    "v4n96o": {
+      "against_independent_fits": {
+        "interaction": {
+          "observed": 0.4551720825794727,
+          "lower": 0.3310454385458213,
+          "upper": 0.6147478243018685
+        },
+        "global": {
+          "observed": 0.44193590890316026,
+          "lower": 0.3102096247063295,
+          "upper": 0.5917230415432887
+        },
+        "structured": {
+          "observed": -0.013236173676312468,
+          "lower": -0.09289788238253927,
+          "upper": 0.047939412569570725
+        }
+      },
+      "against_selected_soft": {
+        "interaction": {
+          "observed": 0.023196432078501417,
+          "lower": -0.0071778653979247655,
+          "upper": 0.031957130394455024
+        },
+        "global": {
+          "observed": 0.03518490903008953,
+          "lower": 0.006377796168988592,
+          "upper": 0.04419826545586725
+        },
+        "structured": {
+          "observed": 0.011988476951588112,
+          "lower": 0.004294588531947419,
+          "upper": 0.022850794959688735
+        }
+      }
+    },
+    "v3n96o": {
+      "against_independent_fits": {
+        "interaction": {
+          "observed": 0.4818739503200544,
+          "lower": 0.34881713588743246,
+          "upper": 0.6248440912560124
+        },
+        "global": {
+          "observed": 0.44545988577754203,
+          "lower": 0.3083933941375286,
+          "upper": 0.5764382469324669
+        },
+        "structured": {
+          "observed": -0.03641406454251239,
+          "lower": -0.09010271900689526,
+          "upper": 0.04461908161302957
+        }
+      },
+      "against_selected_soft": {
+        "interaction": {
+          "observed": 0.0011634381951908246,
+          "lower": -0.00741434518888715,
+          "upper": 0.027714413702522287
+        },
+        "global": {
+          "observed": 0.010492332529166593,
+          "lower": 0.0039856614841320415,
+          "upper": 0.03855640317806719
+        },
+        "structured": {
+          "observed": 0.009328894333975768,
+          "lower": 0.003507176117011568,
+          "upper": 0.018292884593035463
+        }
+      }
+    },
+    "v4n96a": {
+      "against_independent_fits": {
+        "interaction": {
+          "observed": 0.30595810334742257,
+          "lower": 0.18164320255219618,
+          "upper": 0.40801809118037896
+        },
+        "global": {
+          "observed": 0.31095809073795344,
+          "lower": 0.16635423857026232,
+          "upper": 0.4302184228551819
+        },
+        "structured": {
+          "observed": 0.004999987390530869,
+          "lower": -0.07576643298858493,
+          "upper": 0.08652938546139272
+        }
+      },
+      "against_selected_soft": {
+        "interaction": {
+          "observed": -0.0080593424212978,
+          "lower": -0.016585959006145547,
+          "upper": 0.013627661565245471
+        },
+        "global": {
+          "observed": 0.009746437646463768,
+          "lower": 0.0011361900680135761,
+          "upper": 0.026605916518981143
+        },
+        "structured": {
+          "observed": 0.017805780067761567,
+          "lower": 0.006127926970031172,
+          "upper": 0.025273359303208398
+        }
+      }
+    },
+    "v3n96a": {
+      "against_independent_fits": {
+        "interaction": {
+          "observed": 0.3094749083347401,
+          "lower": 0.15190308819807213,
+          "upper": 0.4125332291137995
+        },
+        "global": {
+          "observed": 0.3339056683670778,
+          "lower": 0.15325905416795943,
+          "upper": 0.4201968484356743
+        },
+        "structured": {
+          "observed": 0.024430760032337684,
+          "lower": -0.05314459302617998,
+          "upper": 0.0722230617829478
+        }
+      },
+      "against_selected_soft": {
+        "interaction": {
+          "observed": 0.0018300663331616285,
+          "lower": -0.008081348334695693,
+          "upper": 0.014911453005719418
+        },
+        "global": {
+          "observed": 0.01749517879945417,
+          "lower": 0.004155747012110744,
+          "upper": 0.02329764180207139
+        },
+        "structured": {
+          "observed": 0.01566511246629254,
+          "lower": 0.00040271796815982697,
+          "upper": 0.01826296860024801
+        }
+      }
+    }
+  }
+}

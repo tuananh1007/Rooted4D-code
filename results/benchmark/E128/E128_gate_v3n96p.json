@@ -1,0 +1,38 @@
+{
+  "experiment": "E128",
+  "protocol": "Docs/E128_NONPLANAR_ANNULUS_PROTOCOL_2026-12-28.md",
+  "key": "v3n96p",
+  "splits": {
+    "train": {
+      "samples": 180,
+      "same_ids_and_pairing": true,
+      "lowest_free_edge_height_mm": 7.649715989833664,
+      "ring_off_plane_rms_mm": {
+        "median": 2.4781143184679206,
+        "min": 0.2506086847100257,
+        "max": 5.456144846467749
+      }
+    },
+    "val": {
+      "samples": 60,
+      "same_ids_and_pairing": true,
+      "lowest_free_edge_height_mm": 10.039655735042468,
+      "ring_off_plane_rms_mm": {
+        "median": 2.4293872067944724,
+        "min": 0.8086127029048089,
+        "max": 5.01777109683064
+      }
+    },
+    "test": {
+      "samples": 60,
+      "same_ids_and_pairing": true,
+      "lowest_free_edge_height_mm": 9.467822424502767,
+      "ring_off_plane_rms_mm": {
+        "median": 2.197480630753886,
+        "min": 0.32633601229095655,
+        "max": 4.047599965693081
+      }
+    }
+  },
+  "passed": true
+}

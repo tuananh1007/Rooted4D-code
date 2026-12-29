@@ -1,0 +1,130 @@
+{
+ "what": "Every held-out identity's template is projected onto the span of each shape space learned from the training identities, by least squares in physical coordinates. The error is what no fit in that space can remove; it needs no image evidence, prior, session or phase. Three allocations of the structured space's 48 columns are listed because they are the ones the development protocol compared; none is selected here. \"planar\" is E108's clocked composite, rebuilt from the same donors by the generator's own ``combine_donors``; \"nonplanar\" is E128's stored template. The control rebuilds the stored templates with E128's wrapper.",
+ "key": "v4n96p",
+ "composites": {
+  "planar": {
+   "global 48": {
+    "rank": 48,
+    "val": {
+     "ring": 0.957517701576782,
+     "cmr": 0.8842501381413133,
+     "tee": 1.2488916533713015,
+     "identities": 30
+    },
+    "test": {
+     "ring": 0.8823872494748152,
+     "cmr": 0.865981170617723,
+     "tee": 1.2361230884817527,
+     "identities": 30
+    }
+   },
+   "structured 12+3x12": {
+    "rank": 48,
+    "val": {
+     "ring": 0.7746332290307423,
+     "cmr": 0.7071735765040769,
+     "tee": 1.1649111791208338,
+     "identities": 30
+    },
+    "test": {
+     "ring": 0.7114208431477428,
+     "cmr": 0.6927312426136796,
+     "tee": 1.0903273231154014,
+     "identities": 30
+    }
+   },
+   "structured 18+3x10": {
+    "rank": 48,
+    "val": {
+     "ring": 0.6189411163625765,
+     "cmr": 0.7037831038633846,
+     "tee": 1.1674248493968107,
+     "identities": 30
+    },
+    "test": {
+     "ring": 0.6505943130335693,
+     "cmr": 0.6429814446545121,
+     "tee": 1.0778306897651055,
+     "identities": 30
+    }
+   },
+   "structured 24+3x8": {
+    "rank": 48,
+    "val": {
+     "ring": 0.620581803142506,
+     "cmr": 0.9036173050555134,
+     "tee": 1.4180533749003583,
+     "identities": 30
+    },
+    "test": {
+     "ring": 0.587152266531387,
+     "cmr": 0.7563500192804472,
+     "tee": 1.2113679187880988,
+     "identities": 30
+    }
+   }
+  },
+  "nonplanar": {
+   "global 48": {
+    "rank": 48,
+    "val": {
+     "ring": 1.5626256495818853,
+     "cmr": 1.310782638248008,
+     "tee": 1.5680754097307137,
+     "identities": 30
+    },
+    "test": {
+     "ring": 1.4713190024748437,
+     "cmr": 1.1881472124637646,
+     "tee": 1.536970116515799,
+     "identities": 30
+    }
+   },
+   "structured 12+3x12": {
+    "rank": 48,
+    "val": {
+     "ring": 1.769436341307949,
+     "cmr": 1.356241724795853,
+     "tee": 1.6572797673923265,
+     "identities": 30
+    },
+    "test": {
+     "ring": 1.674507923687411,
+     "cmr": 1.3320212161031006,
+     "tee": 1.5843290456709267,
+     "identities": 30
+    }
+   },
+   "structured 18+3x10": {
+    "rank": 48,
+    "val": {
+     "ring": 1.3362038366724835,
+     "cmr": 1.1241235913832772,
+     "tee": 1.4699124126945384,
+     "identities": 30
+    },
+    "test": {
+     "ring": 1.3591962411739593,
+     "cmr": 1.0961096193881132,
+     "tee": 1.375862101684724,
+     "identities": 30
+    }
+   },
+   "structured 24+3x8": {
+    "rank": 48,
+    "val": {
+     "ring": 1.2487246519736899,
+     "cmr": 1.2104940381718117,
+     "tee": 1.6494550125678673,
+     "identities": 30
+    },
+    "test": {
+     "ring": 1.14025691402434,
+     "cmr": 1.0475361374864138,
+     "tee": 1.372474401143396,
+     "identities": 30
+    }
+   }
+  }
+ }
+}

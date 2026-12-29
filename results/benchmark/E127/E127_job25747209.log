@@ -1,0 +1,35 @@
+commit=3187112ece69e9410b029e1eabc0c5faf054a9eb
+==> logs/val_v3n96o.log <==
+sample-f3c26dd8873931cf.npz done (367s)
+finished 60 samples in 367s -> /work/nvme/bhio/avu2/Rooted4D/results/e127/val/8365c9962d4d9603/shard_000_of_001.jsonl
+
+==> logs/val_v4n96o.log <==
+sample-f3c26dd8873931cf.npz done (373s)
+finished 60 samples in 373s -> /work/nvme/bhio/avu2/Rooted4D/results/e127/val/286450909b6740f2/shard_000_of_001.jsonl
+v4n96o {'R4D+GP': ['shared', 4.0, 0.5, 5.0], 'R4D+GP-session': ['session', 2.0, 0.5, 5.0]} {'R4D+GP': 1.9507, 'R4D+GP-session': 1.7829} no field 3.2924 {'R4D+GP': [False, False, True], 'R4D+GP-session': [False, False, True]} {'reference_name': 'G/joint/bs=0.125', 'samples_compared': 60, 'not_comparable': 0, 'max_abs_difference_mm': 0.0, 'max_pose_timing_difference': None, 'max_gap_any_setting_mm': 0.0, 'passed': True}
+v3n96o {'R4D+GP': ['shared', 8.0, 0.5, 5.0], 'R4D+GP-session': ['session', 4.0, 0.5, 5.0]} {'R4D+GP': 1.7661, 'R4D+GP-session': 1.7891} no field 3.1008 {'R4D+GP': [False, False, True], 'R4D+GP-session': [False, False, True]} {'reference_name': 'G/joint/bs=4', 'samples_compared': 60, 'not_comparable': 0, 'max_abs_difference_mm': 0.0, 'max_pose_timing_difference': None, 'max_gap_any_setting_mm': 0.0, 'passed': True}
+wrote results/benchmark/E127/E127_val.json
+==> logs/test_v3n96o.log <==
+sample-febf0b9ae0246455.npz done (59s)
+finished 60 samples in 59s -> /work/nvme/bhio/avu2/Rooted4D/results/e127/test/9e64d414b9a476d8/shard_000_of_001.jsonl
+
+==> logs/test_v4n96o.log <==
+sample-efb59a8a9814f2b3.npz done (64s)
+finished 60 samples in 64s -> /work/nvme/bhio/avu2/Rooted4D/results/e127/test/d69e93812109b493/shard_000_of_001.jsonl
+v4n96o True {'G+shared': (0.749, 1.191), 'G+session': (0.641, 1.103), 'S+shared': (0.725, 1.089), 'S+session': (0.63, 1.05), 'G': (1.337, 1.855), 'S': (1.113, 1.657)}
+   S - G {'sum': [-0.412, -0.572, -0.266], 'cmr': [-0.243, -0.324, -0.171], 'tee': [-0.17, -0.295, -0.062], 'phase_map_cycles': [-0.001, -0.002, 0.0], 'rotation_deg': [0.006, -0.393, 0.171]}
+   S+shared - G+shared {'sum': [-0.118, -0.178, -0.07], 'cmr': [-0.042, -0.058, -0.014], 'tee': [-0.076, -0.137, -0.043], 'phase_map_cycles': [-0.001, -0.002, 0.0], 'rotation_deg': [0.006, -0.393, 0.171]}
+   S+session - G+session {'sum': [-0.047, -0.106, -0.003], 'cmr': [-0.011, -0.013, -0.008], 'tee': [-0.037, -0.094, 0.006], 'phase_map_cycles': [-0.001, -0.002, 0.0], 'rotation_deg': [0.006, -0.393, 0.171]}
+   G+shared - G {'sum': [-1.21, -1.328, -1.08], 'cmr': [-0.57, -0.646, -0.506], 'tee': [-0.639, -0.727, -0.529], 'phase_map_cycles': [0.0, 0.0, 0.0], 'rotation_deg': [0.0, 0.0, 0.0]}
+   G+session - G {'sum': [-1.463, -1.592, -1.317], 'cmr': [-0.698, -0.789, -0.617], 'tee': [-0.765, -0.844, -0.655], 'phase_map_cycles': [0.0, 0.0, 0.0], 'rotation_deg': [0.0, 0.0, 0.0]}
+   S+shared - G+session {'sum': [0.135, 0.056, 0.213], 'cmr': [0.085, 0.068, 0.131], 'tee': [0.05, -0.029, 0.093], 'phase_map_cycles': [-0.001, -0.002, 0.0], 'rotation_deg': [0.006, -0.393, 0.171]}
+v3n96o True {'G+shared': (0.656, 1.084), 'G+session': (0.637, 1.119), 'S+shared': (0.644, 1.0), 'S+session': (0.633, 1.044), 'G': (1.121, 1.829), 'S': (0.891, 1.618)}
+   S - G {'sum': [-0.407, -0.609, -0.255], 'cmr': [-0.209, -0.307, -0.151], 'tee': [-0.198, -0.343, -0.074], 'phase_map_cycles': [-0.0, -0.0, 0.001], 'rotation_deg': [-0.197, -0.334, 0.003]}
+   S+shared - G+shared {'sum': [-0.093, -0.189, -0.049], 'cmr': [-0.013, -0.022, -0.006], 'tee': [-0.08, -0.174, -0.039], 'phase_map_cycles': [-0.0, -0.0, 0.001], 'rotation_deg': [-0.197, -0.334, 0.003]}
+   S+session - G+session {'sum': [-0.099, -0.125, -0.038], 'cmr': [-0.006, -0.008, -0.001], 'tee': [-0.093, -0.12, -0.034], 'phase_map_cycles': [-0.0, -0.0, 0.001], 'rotation_deg': [-0.197, -0.334, 0.003]}
+   G+shared - G {'sum': [-1.239, -1.342, -1.079], 'cmr': [-0.457, -0.532, -0.402], 'tee': [-0.782, -0.836, -0.647], 'phase_map_cycles': [0.0, 0.0, 0.0], 'rotation_deg': [0.0, 0.0, 0.0]}
+   G+session - G {'sum': [-1.21, -1.324, -1.065], 'cmr': [-0.474, -0.553, -0.42], 'tee': [-0.737, -0.8, -0.607], 'phase_map_cycles': [0.0, 0.0, 0.0], 'rotation_deg': [0.0, 0.0, 0.0]}
+   S+shared - G+session {'sum': [-0.121, -0.144, -0.062], 'cmr': [0.004, -0.002, 0.013], 'tee': [-0.125, -0.148, -0.07], 'phase_map_cycles': [-0.0, -0.0, 0.001], 'rotation_deg': [-0.197, -0.334, 0.003]}
+{'P1_field_lowers_global_sum': {'v4n96o': True, 'v3n96o': True}, 'P2_advantage_less_than_half': {'v4n96o': True, 'v3n96o': True}} checks True
+wrote results/benchmark/E127/E127_test.json
+Mon Dec 28 14:36:01 CST 2026

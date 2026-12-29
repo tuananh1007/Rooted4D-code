@@ -1,0 +1,183 @@
+{
+ "what": "No shape model and no fit: the visible end-systolic chambers of the two modalities are aligned by a rigid Kabsch fit over the corresponding vertices, and the other modality's end-systolic to end-diastolic displacement is rotated and added to the visible chamber. A second version places the other modality's end-diastolic chamber itself. Both are told which frames are end-systolic and end-diastolic, which Rooted4D and late fusion have to estimate through the phase offset, so they are oracle-phase diagnostics. A third version is not told: it takes the other modality's frame that fits the visible chamber better after the rigid alignment as the matching one. The error is the mean point error at the hidden frame, as in the study. Rooted4D and late fusion are fitted again by the study's own code, as a check.",
+ "splits": {
+  "val": {
+   "subjects": 20,
+   "echo_ED": {
+    "matching_frame_found": 20,
+    "medians_mm": {
+     "rooted4d": 5.296763200743028,
+     "frame_transfer": 9.662464163833103,
+     "displacement_transfer": 4.062706957678746,
+     "displacement_transfer_own_phase": 4.062706957678746,
+     "rigid_placement": 3.9902781375240357,
+     "no_motion": 11.666027132958963
+    },
+    "rooted4d_minus": {
+     "frame_transfer": {
+      "observed": -4.365700963090076,
+      "subjects": 20,
+      "lower": -6.571780348142353,
+      "upper": -1.8533764668310235
+     },
+     "displacement_transfer": {
+      "observed": 1.2340562430642823,
+      "subjects": 20,
+      "lower": 0.18497164681613398,
+      "upper": 2.726277296320207
+     },
+     "displacement_transfer_own_phase": {
+      "observed": 1.2340562430642823,
+      "subjects": 20,
+      "lower": 0.18497164681613398,
+      "upper": 2.726277296320207
+     },
+     "rigid_placement": {
+      "observed": 1.3064850632189922,
+      "subjects": 20,
+      "lower": 0.2567123546969441,
+      "upper": 2.678828920629492
+     },
+     "no_motion": {
+      "observed": -6.369263932215935,
+      "subjects": 20,
+      "lower": -7.4774545438143,
+      "upper": -4.89873477874683
+     }
+    }
+   },
+   "cmr_ED": {
+    "matching_frame_found": 20,
+    "medians_mm": {
+     "rooted4d": 5.05162593262538,
+     "frame_transfer": 6.527968315377687,
+     "displacement_transfer": 4.062706957678753,
+     "displacement_transfer_own_phase": 4.062706957678753,
+     "rigid_placement": 3.99027813752405,
+     "no_motion": 12.138135477094806
+    },
+    "rooted4d_minus": {
+     "frame_transfer": {
+      "observed": -1.476342382752307,
+      "subjects": 20,
+      "lower": -2.024180196811613,
+      "upper": -0.0169122773811905
+     },
+     "displacement_transfer": {
+      "observed": 0.9889189749466274,
+      "subjects": 20,
+      "lower": 0.1664716671601889,
+      "upper": 2.812175822846923
+     },
+     "displacement_transfer_own_phase": {
+      "observed": 0.9889189749466274,
+      "subjects": 20,
+      "lower": 0.1664716671601889,
+      "upper": 2.812175822846923
+     },
+     "rigid_placement": {
+      "observed": 1.0613477951013301,
+      "subjects": 20,
+      "lower": 0.35220469128624465,
+      "upper": 2.661897520374451
+     },
+     "no_motion": {
+      "observed": -7.086509544469426,
+      "subjects": 20,
+      "lower": -8.134132184690078,
+      "upper": -5.284613016407043
+     }
+    }
+   }
+  },
+  "test": {
+   "subjects": 20,
+   "echo_ED": {
+    "matching_frame_found": 18,
+    "medians_mm": {
+     "rooted4d": 6.01882869221491,
+     "frame_transfer": 8.730503835688467,
+     "displacement_transfer": 4.837575831431899,
+     "displacement_transfer_own_phase": 4.837575831431899,
+     "rigid_placement": 5.3863439755553335,
+     "no_motion": 11.872036889040576
+    },
+    "rooted4d_minus": {
+     "frame_transfer": {
+      "observed": -2.711675143473556,
+      "subjects": 20,
+      "lower": -6.319666955864322,
+      "upper": -0.5366466637397735
+     },
+     "displacement_transfer": {
+      "observed": 1.1812528607830117,
+      "subjects": 20,
+      "lower": 0.0070908638155773454,
+      "upper": 1.835245107596461
+     },
+     "displacement_transfer_own_phase": {
+      "observed": 1.1812528607830117,
+      "subjects": 20,
+      "lower": -0.005678923838962291,
+      "upper": 1.835245107596461
+     },
+     "rigid_placement": {
+      "observed": 0.6324847166595768,
+      "subjects": 20,
+      "lower": -0.2529948428060633,
+      "upper": 1.5655958782289714
+     },
+     "no_motion": {
+      "observed": -5.8532081968256655,
+      "subjects": 20,
+      "lower": -7.606777971392386,
+      "upper": -3.5580737707927383
+     }
+    }
+   },
+   "cmr_ED": {
+    "matching_frame_found": 19,
+    "medians_mm": {
+     "rooted4d": 5.091609766814997,
+     "frame_transfer": 6.068188819033244,
+     "displacement_transfer": 4.8375758314318995,
+     "displacement_transfer_own_phase": 5.1389181976960385,
+     "rigid_placement": 5.386343975555333,
+     "no_motion": 12.042274547629114
+    },
+    "rooted4d_minus": {
+     "frame_transfer": {
+      "observed": -0.9765790522182467,
+      "subjects": 20,
+      "lower": -2.5774777199745342,
+      "upper": 0.7059169248175374
+     },
+     "displacement_transfer": {
+      "observed": 0.2540339353830978,
+      "subjects": 20,
+      "lower": -1.2229615935486402,
+      "upper": 2.2022977081494366
+     },
+     "displacement_transfer_own_phase": {
+      "observed": -0.0473084308810412,
+      "subjects": 20,
+      "lower": -1.724375493985434,
+      "upper": 2.0637053531610636
+     },
+     "rigid_placement": {
+      "observed": -0.2947342087403353,
+      "subjects": 20,
+      "lower": -1.1226443951062643,
+      "upper": 1.6557437891430347
+     },
+     "no_motion": {
+      "observed": -6.950664780814117,
+      "subjects": 20,
+      "lower": -8.232685481774109,
+      "upper": -4.4963882125014685
+     }
+    }
+   }
+  }
+ }
+}

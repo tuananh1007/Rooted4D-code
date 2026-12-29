@@ -106,7 +106,7 @@ The studies behind the main-text tables:
 | 2, fusion | E100 (Rooted4D, late fusion, the other comparisons), E115 (BCPD, GPMM), E125 and E126 (GPMM fusion with registered timing, a post hoc control) | `submit_chain.sbatch` with `R4D_CHAIN_SCRIPT=Codes/scripts/experiments/e100_rebuild.py` and `R4D_KEY=<key>`, then `submit_e115.sbatch`, then `submit_e123_e125.sbatch` with `R4D_EXPERIMENT=e125` and again with `e126` |
 | 3, residual field | E116 (Rooted4D with either field), E119 (late fusion with either field) | `submit_e116.sbatch`, then `submit_e119.sbatch` |
 | 4, real ACDC chamber | E36 (Rooted4D), E37–E39 (GHDHeart), E43–E49 (TetHeart) | `e36_image_input_chamber.py`; `submit_ghdheart*.sbatch`, then `e39_ghdheart_comparison.py`; `submit_tetheart_*.sbatch`, then `e49c_tetheart_comparison.py` |
-| 5, MITEA | E99, E117 | `e99_mitea_segmenter.py`, `e99_mitea_fusion.py`, `e117_mitea_field.py` |
+| 5, MITEA | E99, E117 | `e99_mitea_segmenter.py`, `e99_mitea_fusion.py`, `e117_mitea_field.py`; the row without a shape model: `results/benchmark/E117/displacement_transfer.py` |
 
 The chamber–valve measurements (Supplementary Table S13) come from E90
 (`e90_relational.py`).
@@ -144,6 +144,24 @@ repository root and check themselves against the stored results.
   missing-frame study at the main configuration's prior weights.
   `mitea_weight_sensitivity.py` in the same folder needs MITEA, the outputs of
   E99 and E117, and the E100 result directory (`R4D_RESULTS`).
+
+Further post hoc results of 28 December 2026 followed an external review. All
+were decided on after every other test result was known. The designs of E127 and
+E128 were fixed before their fits.
+
+| Supplement | Study | Start from |
+|---|---|---|
+| S2.6, the difference between the two spaces' joint-fitting costs | E127 | `e127_global_field.py interaction` (from the stored rows of E100 and E108) |
+| S2.6, the residual field on the global-basis joint fit | E127 | `e127_global_field.py` |
+| S1, how far each basis moves the ring | E127 | `results/benchmark/E127/boundary_conditioning.py` |
+| S18.3, composites with nonplanar annuli | E128 | `e128_nonplanar_annulus.py`: `build` and `run` for `v4n96p` and `v3n96p`, then `analyze` |
+| S18.3, what each shape space can represent, without any fit | E128 | `results/benchmark/E128/representation_floor.py` |
+| Table 5 and S2.7, copying the other modality's displacement | E117 | `results/benchmark/E117/displacement_transfer.py` |
+
+One expectation of E128 failed on both benchmarks: with nonplanar annuli, the
+structured space is not detectably more accurate than the global basis in joint
+fits. Its lower joint-fitting cost holds. `results/benchmark/E128/E128_test.json`
+records each expectation's outcome.
 
 - **Order.** Later studies read the fits of earlier ones from a results root
   (`R4D_RESULTS` or `R4D_E88_OUT`). Run the main chain on a benchmark before
