@@ -5,6 +5,7 @@ Protocol: ``Docs/E129_NONPLANAR_ALLOCATION_PROTOCOL_2026-12-28.md``. E128's benc
     R4D_E128_OUT=<dir> python e129_nonplanar_allocation.py run <key>      (validation, selection, test)
     R4D_E128_OUT=<dir> python e129_nonplanar_allocation.py analyze        -> results/benchmark/E129/E129_test.json
 
+``run`` also needs R4D_RESULTS, the results root that holds E100's rows.
 R4D_E128_OUT is this study's output directory (the variable is E128's, whose runner this driver reuses).
 """
 

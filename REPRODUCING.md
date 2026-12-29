@@ -50,6 +50,9 @@ python -m rooted4d.synthetic.dataset_cli audit --root data/derived/e100-<key>
 | generator interventions | the files in `Codes/configs/e100/e92/` |
 | richer procedural instance, clocked composites | `Codes/configs/e102/v3or.yaml`, `Codes/configs/e108/v4n96a.yaml`, `v3n96a.yaml` |
 
+- **Clocked composites need their own pool.** `python Codes/scripts/experiments/e108_clocked_composites.py pool`
+  writes `data/derived/donors_v3_n96a`. Run it before generating `v4n96a` or `v3n96a`; E128's `build` and
+  `representation_floor.py` read it too.
 - **Session change.** The realistic-session benchmarks draw their session
   change from subspaces measured on MITEA, which are included
   (`results/benchmark/SESSION_SUBSPACES.md`).
@@ -102,7 +105,7 @@ The studies behind the main-text tables:
 
 | Table | Study | Start from |
 |---|---|---|
-| 1, shape spaces | E100 (the structured and global spaces under exact coupling) | the E100 chain of Table 2; `e100_manuscript_tables.py` prints the rows from its reports |
+| 1, shape spaces | E100 (the structured and global spaces in joint fits); three post hoc rows from E127 (residual field on both), E128 (nonplanar rings) and E129 (18 ring modes) | the E100 chain of Table 2; `e100_manuscript_tables.py` prints the first row from its reports; the post hoc studies are listed below |
 | 2, fusion | E100 (Rooted4D, late fusion, the other comparisons), E115 (BCPD, GPMM), E125 and E126 (GPMM fusion with registered timing, a post hoc control) | `submit_chain.sbatch` with `R4D_CHAIN_SCRIPT=Codes/scripts/experiments/e100_rebuild.py` and `R4D_KEY=<key>`, then `submit_e115.sbatch`, then `submit_e123_e125.sbatch` with `R4D_EXPERIMENT=e125` and again with `e126` |
 | 3, residual field | E116 (Rooted4D with either field), E119 (late fusion with either field) | `submit_e116.sbatch`, then `submit_e119.sbatch` |
 | 4, real ACDC chamber | E36 (Rooted4D), E37–E39 (GHDHeart), E43–E49 (TetHeart) | `e36_image_input_chamber.py`; `submit_ghdheart*.sbatch`, then `e39_ghdheart_comparison.py`; `submit_tetheart_*.sbatch`, then `e49c_tetheart_comparison.py` |
@@ -148,7 +151,9 @@ repository root and check themselves against the stored results.
 Further post hoc results of 28 December 2026 followed an external review. All
 were decided on after every other test result was known. The designs of E127 and
 E128 were fixed before their fits, and so was E129's, which was written after
-E128's result.
+E128's result. E130 was added on 29 December 2026 after two further reviews. It
+scores stored fits, repeats only the fit of E126's GPMM control, and had its
+reading rules written before its numbers.
 
 | Supplement | Study | Start from |
 |---|---|---|
@@ -157,6 +162,7 @@ E128's result.
 | S1, how far each basis moves the ring | E127 | `results/benchmark/E127/boundary_conditioning.py` |
 | S18.3, composites with nonplanar annuli | E128 | `e128_nonplanar_annulus.py`: `build` and `run` for `v4n96p` and `v3n96p`, then `analyze` |
 | S18.3, the structured space's modes divided again on nonplanar rings | E129 | `e129_nonplanar_allocation.py`: `run` for both benchmarks, then `analyze`; it reads E128's selections and test rows from `results/benchmark/E128/` |
+| S2.5 (Table S14), Rooted4D against late fusion for two reference anatomies; S18.3, 18 against 12 ring modes | E130 | `e130_whole_anatomy.py`: `anatomy` and `distances` read the stored fits of E100 and E92 and need the benchmarks; `modes` needs only `results/benchmark/E128/` and `E129/` |
 | S18.3, what each shape space can represent, without any fit | E128 | `results/benchmark/E128/representation_floor.py` |
 | Table 5 and S2.7, copying the other modality's displacement | E117 | `results/benchmark/E117/displacement_transfer.py` |
 
@@ -166,6 +172,11 @@ fits. Its lower joint-fitting cost holds. In E129, validation gives 18 instead o
 12 modes to the ring, and the advantage returns.
 `results/benchmark/E128/E128_test.json` and `results/benchmark/E129/E129_test.json`
 record each expectation's outcome.
+
+In E130, Rooted4D's lower whole-anatomy error and lower leaflet-to-apex errors
+against late fusion are not detectable without simulated session change. The
+paper therefore states the leaflet-to-apex gain for realistic session change and
+reports the whole-anatomy error only in the supplement.
 
 - **Order.** Later studies read the fits of earlier ones from a results root
   (`R4D_RESULTS` or `R4D_E88_OUT`). Run the main chain on a benchmark before

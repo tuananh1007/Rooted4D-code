@@ -296,7 +296,7 @@ def compose(data: dict, drawn: dict, out: Path) -> None:
                                                  coordsB=inset.transData, color=edge, lw=0.5))
             if key != "reference":
                 fig.text((label_w + (k + 0.5) * cell_w) / width, 1 - (y + main_h + 0.01) / height,
-                         "Gap %.2f mm" % drawn["separations"][key][k], ha="center", va="top")
+                         "Mean %.2f mm" % drawn["separations"][key][k], ha="center", va="top")
     fig.savefig(out / "fig_qualitative_comparison_extended.pdf", dpi=900)
     fig.savefig(out / "fig_qualitative_comparison_extended.png", dpi=200)
     plt.close(fig)

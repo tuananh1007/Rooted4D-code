@@ -46,3 +46,9 @@ two bases), `benchmark/E128/` (composites with nonplanar annuli, with per-sample
 test rows), `benchmark/E129/` (the structured space's modes divided again on
 those composites) and `benchmark/E117/displacement_transfer.json` (the MITEA study's
 baseline without a shape model).
+
+`benchmark/E130/` (29 December 2026, post hoc, from stored fits) scores Rooted4D and
+late fusion against two reference anatomies, the session-free one and the CMR
+session's. Rooted4D's lower whole-anatomy and leaflet-to-apex errors are not
+detectable without simulated session change. The folder also compares 18 with 12
+ring modes on the nonplanar composites.

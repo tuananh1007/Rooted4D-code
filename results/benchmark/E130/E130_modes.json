@@ -1,0 +1,75 @@
+{
+  "experiment": "E130",
+  "protocol": "Docs/E130_WHOLE_ANATOMY_PROTOCOL_2026-12-29.md",
+  "comparison": "18 minus 12 ring modes, error sum, mm",
+  "v4n96p": {
+    "variants": {
+      "12": [
+        "G/joint",
+        "G/independent",
+        "S/joint",
+        "S/independent",
+        "S/late_fusion_trajectory"
+      ],
+      "18": [
+        "G/joint",
+        "G/independent",
+        "S18/joint",
+        "S18/independent",
+        "S18/late_fusion_trajectory"
+      ]
+    },
+    "joint": {
+      "observed": -0.22043386626851946,
+      "lower": -0.4862109313699978,
+      "upper": -0.06290661745694762,
+      "identities_lower": 26
+    },
+    "independent": {
+      "observed": -0.3084639414353769,
+      "lower": -0.44036516564007977,
+      "upper": -0.1231238801874935,
+      "identities_lower": 28
+    },
+    "joint_fitting_cost": {
+      "observed": 0.08803007516685746,
+      "lower": -0.11285316324607667,
+      "upper": 0.13533589397884793
+    }
+  },
+  "v3n96p": {
+    "variants": {
+      "12": [
+        "G/joint",
+        "G/independent",
+        "S/joint",
+        "S/independent",
+        "S/late_fusion_trajectory"
+      ],
+      "18": [
+        "G/joint",
+        "G/independent",
+        "S18/joint",
+        "S18/independent",
+        "S18/late_fusion_trajectory"
+      ]
+    },
+    "joint": {
+      "observed": -0.33409760822350654,
+      "lower": -0.4957491721286514,
+      "upper": -0.09245705200122334,
+      "identities_lower": 27
+    },
+    "independent": {
+      "observed": -0.3336312030682427,
+      "lower": -0.44594215804418924,
+      "upper": -0.11635326734065732,
+      "identities_lower": 28
+    },
+    "joint_fitting_cost": {
+      "observed": -0.0004664051552638604,
+      "lower": -0.15303286978592573,
+      "upper": 0.11812302675129831
+    }
+  }
+}

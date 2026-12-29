@@ -3,6 +3,8 @@
 Protocol: ``Docs/E128_NONPLANAR_ANNULUS_PROTOCOL_2026-12-28.md``. E108's clocked pool, configurations, seeds and
 pairing; the shared ring takes the mapped valve ring's height above the chamber ring's plane. The generator's files
 are not changed: this driver wraps ``combine_donors`` in memory while it builds.
+``build`` needs E108's pool (``e108_clocked_composites.py pool``); ``run`` also needs R4D_RESULTS, the results root
+that holds E100's rows.
 
     python e128_nonplanar_annulus.py build <key>     -> data/derived/e128-<key> and results/benchmark/E128/E128_gate_<key>.json
     R4D_E128_OUT=<dir> python e128_nonplanar_annulus.py run <key>       (validation, selection, test)
