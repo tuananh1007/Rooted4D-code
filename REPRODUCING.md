@@ -147,7 +147,8 @@ repository root and check themselves against the stored results.
 
 Further post hoc results of 28 December 2026 followed an external review. All
 were decided on after every other test result was known. The designs of E127 and
-E128 were fixed before their fits.
+E128 were fixed before their fits, and so was E129's, which was written after
+E128's result.
 
 | Supplement | Study | Start from |
 |---|---|---|
@@ -155,13 +156,16 @@ E128 were fixed before their fits.
 | S2.6, the residual field on the global-basis joint fit | E127 | `e127_global_field.py` |
 | S1, how far each basis moves the ring | E127 | `results/benchmark/E127/boundary_conditioning.py` |
 | S18.3, composites with nonplanar annuli | E128 | `e128_nonplanar_annulus.py`: `build` and `run` for `v4n96p` and `v3n96p`, then `analyze` |
+| S18.3, the structured space's modes divided again on nonplanar rings | E129 | `e129_nonplanar_allocation.py`: `run` for both benchmarks, then `analyze`; it reads E128's selections and test rows from `results/benchmark/E128/` |
 | S18.3, what each shape space can represent, without any fit | E128 | `results/benchmark/E128/representation_floor.py` |
 | Table 5 and S2.7, copying the other modality's displacement | E117 | `results/benchmark/E117/displacement_transfer.py` |
 
 One expectation of E128 failed on both benchmarks: with nonplanar annuli, the
 structured space is not detectably more accurate than the global basis in joint
-fits. Its lower joint-fitting cost holds. `results/benchmark/E128/E128_test.json`
-records each expectation's outcome.
+fits. Its lower joint-fitting cost holds. In E129, validation gives 18 instead of
+12 modes to the ring, and the advantage returns.
+`results/benchmark/E128/E128_test.json` and `results/benchmark/E129/E129_test.json`
+record each expectation's outcome.
 
 - **Order.** Later studies read the fits of earlier ones from a results root
   (`R4D_RESULTS` or `R4D_E88_OUT`). Run the main chain on a benchmark before

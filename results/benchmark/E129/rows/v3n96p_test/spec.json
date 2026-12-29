@@ -1,0 +1,106 @@
+{
+  "experiment": "E129",
+  "protocol": "Docs/E129_NONPLANAR_ALLOCATION_PROTOCOL_2026-12-28.md",
+  "key": "v3n96p",
+  "round": "test",
+  "benchmark": "data/derived/e128-v3n96p",
+  "split": "test",
+  "start": "input_derived",
+  "models": {
+    "G": {
+      "builder": "global",
+      "n_modes": 48
+    },
+    "S": {
+      "builder": "structured",
+      "coordinates": "covariance",
+      "interface_dim": 12,
+      "interior_dim": 12
+    },
+    "S18": {
+      "builder": "structured",
+      "coordinates": "covariance",
+      "interface_dim": 18,
+      "interior_dim": 10
+    },
+    "S24": {
+      "builder": "structured",
+      "coordinates": "covariance",
+      "interface_dim": 24,
+      "interior_dim": 8
+    }
+  },
+  "base_config": {
+    "covariance_aware_identity_prior": true,
+    "fourier_order": 3,
+    "identity_prior_scale_floor": 0.005,
+    "max_iterations": 40,
+    "session_includes_offset": false,
+    "session_order": 1
+  },
+  "variants": [
+    {
+      "name": "G/joint",
+      "arm": "rooted4d_full",
+      "model": "G",
+      "overrides": {
+        "identity_prior_weight": 0.015625,
+        "session_prior_weight": 12.0
+      }
+    },
+    {
+      "name": "G/independent",
+      "arm": "late_fusion",
+      "model": "G",
+      "options": {
+        "modality_overrides": {
+          "cmr": {
+            "identity_prior_weight": 0.015625
+          },
+          "tee": {
+            "identity_prior_weight": 0.5
+          }
+        }
+      }
+    },
+    {
+      "name": "S18/joint",
+      "arm": "rooted4d_full",
+      "model": "S18",
+      "overrides": {
+        "identity_prior_weight": 0.125,
+        "session_prior_weight": 12.0
+      }
+    },
+    {
+      "name": "S18/independent",
+      "arm": "late_fusion",
+      "model": "S18",
+      "options": {
+        "modality_overrides": {
+          "cmr": {
+            "identity_prior_weight": 0.015625
+          },
+          "tee": {
+            "identity_prior_weight": 2.0
+          }
+        }
+      }
+    },
+    {
+      "name": "S18/late_fusion_trajectory",
+      "arm": "late_fusion_trajectory",
+      "model": "S18",
+      "options": {
+        "modality_overrides": {
+          "cmr": {
+            "identity_prior_weight": 0.015625
+          },
+          "tee": {
+            "identity_prior_weight": 2.0
+          }
+        }
+      }
+    }
+  ]
+}
