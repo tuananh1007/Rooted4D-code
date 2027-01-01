@@ -1,0 +1,54 @@
+{
+ "session_change": {
+  "whole_anatomy, session_free": {
+   "observed": -0.47971682237455493,
+   "lower": -0.7181900881850054,
+   "upper": -0.2546414144565499,
+   "identities": 30
+  },
+  "whole_anatomy, cmr_session": {
+   "observed": -0.24795823236747472,
+   "lower": -0.4938635762801157,
+   "upper": -0.07297183569533848,
+   "identities": 30
+  },
+  "leaflet_1, session_free": {
+   "observed": -0.7185513456653627,
+   "lower": -1.0437462558258852,
+   "upper": -0.31041910263687134,
+   "identities": 30
+  },
+  "leaflet_1, cmr_session": {
+   "observed": -0.7645193796594416,
+   "lower": -1.1215238977564792,
+   "upper": -0.4127427006774165,
+   "identities": 30
+  },
+  "leaflet_2, session_free": {
+   "observed": -0.9482690832228595,
+   "lower": -1.2444307852247765,
+   "upper": -0.5273041210430816,
+   "identities": 30
+  },
+  "leaflet_2, cmr_session": {
+   "observed": -1.0326395907827202,
+   "lower": -1.2387706527987674,
+   "upper": -0.47720684607319175,
+   "identities": 30
+  }
+ },
+ "nonplanar_minus_clocked": {
+  "v4": {
+   "observed": 0.2992584537600431,
+   "lower": 0.04748927248193762,
+   "upper": 0.5097483150985869,
+   "identities": 30
+  },
+  "v3": {
+   "observed": 0.3522126166288655,
+   "lower": 0.048147161741262455,
+   "upper": 0.5733791918631486,
+   "identities": 30
+  }
+ }
+}

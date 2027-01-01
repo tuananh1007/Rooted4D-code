@@ -163,6 +163,7 @@ reading rules written before its numbers.
 | S18.3, composites with nonplanar annuli | E128 | `e128_nonplanar_annulus.py`: `build` and `run` for `v4n96p` and `v3n96p`, then `analyze` |
 | S18.3, the structured space's modes divided again on nonplanar rings | E129 | `e129_nonplanar_allocation.py`: `run` for both benchmarks, then `analyze`; it reads E128's selections and test rows from `results/benchmark/E128/` |
 | S2.5 (Table S14), Rooted4D against late fusion for two reference anatomies; S18.3, 18 against 12 ring modes | E130 | `e130_whole_anatomy.py`: `anatomy` and `distances` read the stored fits of E100 and E92 and need the benchmarks; `modes` needs only `results/benchmark/E128/` and `E129/` |
+| S2.5 and S18.3, direct tests of whether the gains differ with session change and with nonplanar rings (exploratory) | E130 | `results/benchmark/E130/session_interaction.py` (from the stored records of E108, E128 and E130) |
 | S18.3, what each shape space can represent, without any fit | E128 | `results/benchmark/E128/representation_floor.py` |
 | Table 5 and S2.7, copying the other modality's displacement | E117 | `results/benchmark/E117/displacement_transfer.py` |
 
@@ -177,6 +178,12 @@ In E130, Rooted4D's lower whole-anatomy error and lower leaflet-to-apex errors
 against late fusion are not detectable without simulated session change. The
 paper therefore states the leaflet-to-apex gain for realistic session change and
 reports the whole-anatomy error only in the supplement.
+
+`results/benchmark/E130/session_interaction.py` was written on 31 December 2026
+after another review. It tests the differences directly, with unadjusted
+intervals: the leaflet-to-apex gains are larger with session change than without
+it, and the structured space's advantage over the global basis is smaller on
+nonplanar than on clocked planar composites. It needs only numpy.
 
 - **Order.** Later studies read the fits of earlier ones from a results root
   (`R4D_RESULTS` or `R4D_E88_OUT`). Run the main chain on a benchmark before

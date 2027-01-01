@@ -51,4 +51,7 @@ baseline without a shape model).
 late fusion against two reference anatomies, the session-free one and the CMR
 session's. Rooted4D's lower whole-anatomy and leaflet-to-apex errors are not
 detectable without simulated session change. The folder also compares 18 with 12
-ring modes on the nonplanar composites.
+ring modes on the nonplanar composites. `session_interaction.json` (31 December
+2026, exploratory) tests directly whether the gains over late fusion differ with
+and without session change, and whether the structured space's advantage over the
+global basis differs between nonplanar and clocked planar composites.
